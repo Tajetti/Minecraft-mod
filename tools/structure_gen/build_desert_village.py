@@ -246,9 +246,9 @@ def add_plaza(s, half=5):
             block = "minecraft:polished_granite" if r < 5 else ("minecraft:terracotta" if r < 8 else "minecraft:granite")
             s.add(x, 0, z, block)
 
-    # benches on the border, leaving the 3 middle cells of each side open for the paths
+    # benches on the border, leaving the 5 middle cells of each side open for the roads
     for t in range(-half, half + 1):
-        if abs(t) <= 1:
+        if abs(t) <= 2:
             continue
         for x, z, facing in ((half, t, "east"), (-half, t, "west"), (t, half, "south"), (t, -half, "north")):
             if abs(x) == half and abs(z) == half:
@@ -545,7 +545,7 @@ def fill_sand(s, rng, radius):
         if bushes < 40 and rng.random() < 0.12:
             s.add(x, 1, z, "minecraft:dead_bush")
             bushes += 1
-        elif cacti < 9 and math.hypot(x, z) > 8 and rng.random() < 0.05 and cactus_spot_free(s, x, z):
+        elif cacti < 11 and math.hypot(x, z) > 10 and rng.random() < 0.05 and cactus_spot_free(s, x, z):
             add_cactus(s, x, z, rng.randint(2, 3))
             cacti += 1
 
@@ -561,48 +561,51 @@ def build():
     add_plaza(s)
 
     # casa grande da frente (com toldo e quintal), casa da direita, casa pequena do oásis
-    add_desert_house(s, -5, 12, "north", 4, 3, rng, chimney=(-1, 1), named_relic="amuleto")
-    add_awning_yard(s, 0, 6, 9, 15, gate_x=3, rng=rng)
-    add_desert_house(s, 12, -5, "west", 3, 3, rng, chimney=(1, 1),
+    add_desert_house(s, -7, 16, "north", 4, 3, rng, chimney=(-1, 1), named_relic="amuleto")
+    add_awning_yard(s, -2, 4, 13, 19, gate_x=1, rng=rng)
+    add_desert_house(s, 16, -6, "west", 3, 3, rng, chimney=(1, 1),
                      vines=((-1, -4, "south"), (3, -4, "south")), named_relic="chave")
-    add_desert_house(s, -12, 1, "east", 3, 2, rng, chimney=(1, 0))
+    add_desert_house(s, -16, 1, "east", 3, 2, rng, chimney=(1, 0))
 
-    add_lookout(s, -10, -7, "east", rng)
-    add_tower(s, -8, -17, "south")
-    add_tower(s, 5, -21, "south")
-    add_market(s, 0, -12, "south", rng)
-    add_stall(s, 6, -10, "south", rng)
-    add_pen(s, 8, 3, 14, 9, gate_z=5)
+    add_lookout(s, -14, -10, "east", rng)
+    add_tower(s, -11, -22, "south")
+    add_tower(s, 7, -26, "south")
+    add_market(s, 0, -16, "south", rng)
+    add_stall(s, 8, -14, "south", rng)
+    add_pen(s, 11, 5, 17, 11, gate_z=8)
 
     add_paths(s, rng, [
-        (-1, 6, 1, 8), (-6, 7, -2, 8), (2, 8, 3, 8),          # sul: praça -> casa grande e quintal
-        (6, -1, 8, 1), (7, -6, 8, -2), (6, 2, 7, 5),          # leste: casa da direita e curral
-        (-9, -1, -6, 1),                                       # oeste: casa pequena
-        (-1, -9, 1, -6), (-6, -7, -2, -6),                     # norte: mercado e plataforma
-        (-5, -13, -4, -7), (-8, -14, -5, -13),                 # torre do fundo
-        (4, -18, 5, -8), (2, -8, 3, -7),                       # torre da direita
+        # 4 avenidas de 5 blocos saindo da praça
+        (-2, 6, 2, 12), (6, -2, 12, 2), (-13, -2, -6, 2), (-2, -12, 2, -6),
+        # ligações até as portas
+        (-8, 11, -3, 12),                                      # casa grande
+        (10, -7, 12, -3),                                      # casa da direita
+        (9, 3, 10, 8),                                         # portão do curral
+        (-9, -11, -3, -9),                                     # escada da plataforma
+        (-9, -19, -7, -12), (-11, -19, -10, -18),              # torre do fundo
+        (3, -12, 8, -11), (6, -23, 8, -12),                    # barraca e torre da direita
     ])
 
-    add_oasis(s, -19, 8, 4, 3, rng)
-    for x, z, height, lean in ((-23, 4, 6, (1, 0)), (-22, 12, 7, (0, -1)), (-14, 8, 5, (0, 1)), (-16, -2, 6, (-1, 0))):
+    add_oasis(s, -24, 10, 4, 3, rng)
+    for x, z, height, lean in ((-29, 6, 6, (1, 0)), (-27, 14, 7, (0, -1)), (-19, 10, 5, (0, 1)), (-22, -3, 6, (-1, 0))):
         add_palm(s, x, z, height, lean)
 
-    s.add(16, 1, 9, "minecraft:hay_block", {"axis": "y"})
-    s.add(17, 1, 9, "minecraft:flowering_azalea_leaves", LEAVES)
-    add_cactus(s, 18, 3, 3)
-    add_cactus(s, -4, 18, 2)
+    s.add(21, 1, 14, "minecraft:hay_block", {"axis": "y"})
+    s.add(22, 1, 14, "minecraft:flowering_azalea_leaves", LEAVES)
+    add_cactus(s, 22, 4, 3)
+    add_cactus(s, -5, 23, 2)
 
-    fill_sand(s, rng, radius=24)
+    fill_sand(s, rng, radius=30)
     connect_fences(s)
 
-    s.add_entity(11, 1, 6, "minecraft:llama", {
+    s.add_entity(14, 1, 9, "minecraft:llama", {
         "Variant": 0, "Tame": byte(1), "DecorItem": {"id": "minecraft:red_carpet", "Count": byte(1)},
     })
-    s.add_entity(10, 1, 4, "minecraft:chicken")
-    s.add_entity(12, 1, 8, "minecraft:chicken")
+    s.add_entity(13, 1, 7, "minecraft:chicken")
+    s.add_entity(15, 1, 10, "minecraft:chicken")
     s.add_entity(2, 1, 2, "minecraft:villager", villager(level=5))
-    s.add_entity(0, 1, -8, "minecraft:villager", villager())
-    s.add_entity(-7, 1, 3, "minecraft:villager", villager())
+    s.add_entity(0, 1, -10, "minecraft:villager", villager())
+    s.add_entity(-9, 1, 3, "minecraft:villager", villager())
 
     os.makedirs(os.path.dirname(OUTPUT), exist_ok=True)
     os.makedirs(os.path.dirname(PREVIEW), exist_ok=True)
