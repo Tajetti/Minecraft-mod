@@ -23,7 +23,7 @@ public class InvisibleSword extends SwordItem {
         CompoundTag tag = stack.getOrCreateTag();
         if (tag.getBoolean("primordialAutoEnchant")) return;
 
-        stack.enchant(Enchantments.SHARPNESS, 5);
+        stack.enchant(Enchantments.SHARPNESS, 7);
         stack.enchant(Enchantments.UNBREAKING, 3);
 
         tag.putBoolean("primordialAutoEnchant", true);
