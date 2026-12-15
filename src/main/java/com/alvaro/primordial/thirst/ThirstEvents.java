@@ -42,6 +42,10 @@ public class ThirstEvents {
         if (player.level().getBiome(player.blockPosition()).value().getBaseTemperature() > 1.0F) {
             rate += 0.5F;
         }
+        MobEffectInstance sick = player.getEffect(ModEffects.THIRST.get());
+        if (sick != null) {
+            rate += 3.0F * (sick.getAmplifier() + 1);  // dirty water: about 4x faster
+        }
         float drain = Thirst.getDrain(player) + rate;
         if (drain >= Thirst.DRAIN_PER_POINT) {
             drain -= Thirst.DRAIN_PER_POINT;
@@ -73,15 +77,20 @@ public class ThirstEvents {
         }
     }
 
-    /** Drinks and foods that quench thirst. */
+    /** Drinks and foods that quench thirst (boiled water quenches by itself, BoiledWaterItem). */
     @SubscribeEvent
     public static void onFinishUsing(LivingEntityUseItemEvent.Finish event) {
         if (!(event.getEntity() instanceof Player player) || player.level().isClientSide) {
             return;
         }
-        int amount = quench(event.getItem());
+        ItemStack stack = event.getItem();
+        int amount = quench(stack);
         if (amount > 0) {
             Thirst.add(player, amount);
+        }
+        if (stack.is(Items.POTION) && PotionUtils.getPotion(stack) == Potions.WATER
+                && player.getRandom().nextFloat() < Thirst.BOTTLE_SICK_CHANCE) {
+            player.addEffect(new MobEffectInstance(ModEffects.THIRST.get(), Thirst.BOTTLE_SICK_TICKS, 0));
         }
     }
 

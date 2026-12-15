@@ -26,7 +26,17 @@ ITEMS = {
     "flint_pickaxe": ("handheld", "Flint Pickaxe", "Picareta de Sílex"),
     "flint_shovel": ("handheld", "Flint Shovel", "Pá de Sílex"),
     "fire_starter": ("generated", "Fire Starter", "Acendedor de Fogo"),
+    "boiled_water": ("generated", "Boiled Water", "Água Fervida"),
 }
+
+# extra names: tooltips and the Thirst effect
+EXTRA_NAMES = {
+    "item.primordial.boiled_water.hint": ("Safe to drink", "Pode beber sem medo"),
+    "effect.primordial.thirst": ("Thirst", "Sede"),
+}
+
+# a water bottle (the potion item with Potion: water) boiled on a campfire or in a furnace
+WATER_BOTTLE = {"type": "forge:partial_nbt", "item": "minecraft:potion", "nbt": {"Potion": "minecraft:water"}}
 
 F, S, C = {"item": "primordial:flint_shard"}, {"item": "minecraft:stick"}, {"item": "primordial:plant_cord"}
 RECIPES = {
@@ -46,6 +56,10 @@ RECIPES = {
                      "result": {"item": "primordial:flint_shovel"}},
     "fire_starter": {"type": "minecraft:crafting_shapeless", "category": "equipment",
                      "ingredients": [S, S, C], "result": {"item": "primordial:fire_starter"}},
+    "boiled_water_campfire": {"type": "minecraft:campfire_cooking", "category": "misc", "ingredient": WATER_BOTTLE,
+                              "result": "primordial:boiled_water", "experience": 0.1, "cookingtime": 400},
+    "boiled_water_smelting": {"type": "minecraft:smelting", "category": "misc", "ingredient": WATER_BOTTLE,
+                              "result": "primordial:boiled_water", "experience": 0.1, "cookingtime": 200},
 }
 
 # vanilla planks recipe -> log tag
@@ -74,6 +88,7 @@ def build():
         with open(path, encoding="utf-8") as f:
             names = json.load(f)
         names.update({f"item.primordial.{n}": v[idx] for n, v in ITEMS.items()})
+        names.update({k: v[idx - 1] for k, v in EXTRA_NAMES.items()})
         write(path, names)
 
     for name, recipe in RECIPES.items():

@@ -23,6 +23,10 @@ def is_background(r, g, b):
     return r > 120 and b > 120 and r - g > 60 and b - g > 60
 
 
+# items drawn turned the wrong way: mirrored across the handle's diagonal (the handle stays put)
+TRANSFORMS = {"flint_axe": Image.Transpose.TRANSVERSE}
+
+
 def cut(tile):
     t = tile.convert("RGBA")
     px = t.load()
@@ -31,6 +35,12 @@ def cut(tile):
             r, g, b, _ = px[x, y]
             if is_background(r, g, b):
                 px[x, y] = (0, 0, 0, 0)
+                continue
+            # despill: edge pixels blended with the magenta background get a purple tint; the magenta
+            # part is what red and blue have in common above green, so take it out of both
+            spill = min(r, b) - g
+            if spill > 0:
+                px[x, y] = (r - spill, g, b - spill, 255)
     return t.crop(t.getbbox())
 
 
@@ -66,8 +76,10 @@ def main(path):
         if name is None:
             continue
         row, col = divmod(i, cols)
-        to_icon(cut(sheet.crop((col * tw, row * th, (col + 1) * tw, (row + 1) * th)))) \
-            .save(os.path.join(OUT, f"{name}.png"))
+        icon = to_icon(cut(sheet.crop((col * tw, row * th, (col + 1) * tw, (row + 1) * th))))
+        if name in TRANSFORMS:
+            icon = icon.transpose(TRANSFORMS[name])
+        icon.save(os.path.join(OUT, f"{name}.png"))
     print(f"wrote {len([n for n in names if n])} item textures to {os.path.normpath(OUT)}")
 
 

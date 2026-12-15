@@ -9,7 +9,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
@@ -32,7 +31,11 @@ public final class Thirst {
     static final float DRAIN_PER_POINT = 900.0F;
     static final int DAMAGE_INTERVAL = 80;
     static final int WILD_WATER = 2;
-    static final float DIRTY_WATER_CHANCE = 0.2F;
+    /** Water that wasn't boiled may give the Thirst effect (chance, duration in ticks). */
+    static final float WILD_WATER_SICK_CHANCE = 0.5F;
+    static final int WILD_WATER_SICK_TICKS = 600;
+    static final float BOTTLE_SICK_CHANCE = 0.3F;
+    static final int BOTTLE_SICK_TICKS = 400;
     static final int DRINK_COOLDOWN = 10;
 
     private static final String KEY = "PrimordialThirst";
@@ -82,8 +85,8 @@ public final class Thirst {
     }
 
     /**
-     * Drinks from the water the player is looking at (empty hand). Wild water is dirty: it may make the
-     * player sick. Returns true if the player drank.
+     * Drinks from the water the player is looking at (empty hand). Wild water isn't boiled: it may give
+     * the Thirst effect. Returns true if the player drank.
      */
     public static boolean tryDrinkWater(Player player) {
         Level level = player.level();
@@ -107,8 +110,8 @@ public final class Thirst {
         level.playSound(null, player.blockPosition(), SoundEvents.GENERIC_DRINK, SoundSource.PLAYERS, 0.6F,
                 0.9F + level.getRandom().nextFloat() * 0.2F);
         player.swing(InteractionHand.MAIN_HAND, true);
-        if (level.getRandom().nextFloat() < DIRTY_WATER_CHANCE) {
-            player.addEffect(new MobEffectInstance(MobEffects.HUNGER, 200, 0));
+        if (level.getRandom().nextFloat() < WILD_WATER_SICK_CHANCE) {
+            player.addEffect(new MobEffectInstance(ModEffects.THIRST.get(), WILD_WATER_SICK_TICKS, 0));
         }
         return true;
     }

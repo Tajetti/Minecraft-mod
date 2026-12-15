@@ -56,5 +56,8 @@
   "item.primordial.flint_axe": "Machado de Sílex",
   "item.primordial.flint_pickaxe": "Picareta de Sílex",
   "item.primordial.flint_shovel": "Pá de Sílex",
-  "item.primordial.fire_starter": "Acendedor de Fogo"
+  "item.primordial.fire_starter": "Acendedor de Fogo",
+  "item.primordial.boiled_water": "Água Fervida",
+  "item.primordial.boiled_water.hint": "Pode beber sem medo",
+  "effect.primordial.thirst": "Sede"
 }

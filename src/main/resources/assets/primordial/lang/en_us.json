@@ -56,5 +56,8 @@
   "item.primordial.flint_axe": "Flint Axe",
   "item.primordial.flint_pickaxe": "Flint Pickaxe",
   "item.primordial.flint_shovel": "Flint Shovel",
-  "item.primordial.fire_starter": "Fire Starter"
+  "item.primordial.fire_starter": "Fire Starter",
+  "item.primordial.boiled_water": "Boiled Water",
+  "item.primordial.boiled_water.hint": "Safe to drink",
+  "effect.primordial.thirst": "Thirst"
 }

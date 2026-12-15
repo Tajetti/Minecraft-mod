@@ -1,6 +1,7 @@
 package com.alvaro.primordial.item;
 
 import com.alvaro.primordial.PrimordialMod;
+import com.alvaro.primordial.item.custom.BoiledWaterItem;
 import com.alvaro.primordial.item.custom.BroomItem;
 import com.alvaro.primordial.item.custom.FireStarterItem;
 import com.alvaro.primordial.item.custom.HeatTotemStoneItem;
@@ -76,6 +77,9 @@ public class ModItems {
 
     public static final RegistryObject<Item> FIRE_STARTER =
             ITEMS.register("fire_starter", () -> new FireStarterItem(new Item.Properties().durability(16)));
+
+    public static final RegistryObject<Item> BOILED_WATER =
+            ITEMS.register("boiled_water", () -> new BoiledWaterItem(new Item.Properties().stacksTo(1)));
 
     public static final RegistryObject<Item> SWORD_INVISIBLE =
             ITEMS.register("sword_invisible",

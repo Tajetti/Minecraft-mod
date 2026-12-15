@@ -46,6 +46,25 @@ ICONS = {
         "gvgggvg.........",
         ".gg.gg..........",
     ]),
+    "boiled_water": ({"o": (40, 46, 60), "g": (200, 222, 232), "c": (120, 84, 52), "w": (96, 170, 238),
+                      "l": (170, 214, 250), "s": (226, 232, 238)}, [
+        "......s.s.......",
+        ".......s.s......",
+        "......s.s.......",
+        "......occo......",
+        "......occo......",
+        ".......gg.......",
+        "......oggo......",
+        ".....oggggo.....",
+        "....oggggggo....",
+        "....owwwwwgo....",
+        "....owlwwwwo....",
+        "....owwlwwwo....",
+        "....owwwwwwo....",
+        ".....owwwwo.....",
+        "......oooo......",
+        "................",
+    ]),
     "flint_shard": ({"o": (30, 30, 34), "k": (58, 60, 68), "d": (88, 92, 104), "l": (150, 156, 168)}, [
         "................",
         "................",
@@ -98,6 +117,39 @@ def thirst_icons():
     img.save(path)
 
 
+def thirst_effect_icon():
+    """18x18 icon of the Thirst effect: a muddy drop with a crack."""
+    rows = [
+        "........oo........",
+        ".......obbo.......",
+        ".......obbo.......",
+        "......obbbbo......",
+        "......obbmbo......",
+        ".....obbbmmbo.....",
+        ".....obbbbmbo.....",
+        "....obbbbbbbbo....",
+        "....obbkbbbbbo....",
+        "...obbbkkbbbbbo...",
+        "...obbbbkbbbbbo...",
+        "...obbbbbkbbbbo...",
+        "...obbbbbkkbbbo...",
+        "...obbbbbbbbbbo...",
+        "....obbbbbbbbo....",
+        ".....obbbbbbo.....",
+        "......oooooo......",
+        "..................",
+    ]
+    colors = {"o": (60, 40, 20), "b": (176, 138, 74), "m": (214, 184, 120), "k": (90, 62, 32)}
+    img = Image.new("RGBA", (18, 18), (0, 0, 0, 0))
+    for y, row in enumerate(rows):
+        for x, ch in enumerate(row):
+            if ch != ".":
+                img.putpixel((x, y), colors[ch] + (255,))
+    path = os.path.join(OUT, "..", "mob_effect", "thirst.png")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    img.save(path)
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     for name, (palette, rows) in ICONS.items():
@@ -109,7 +161,8 @@ def main():
                     img.putpixel((x, y), palette[ch] + (255,))
         img.save(os.path.join(OUT, f"{name}.png"))
     thirst_icons()
-    print("wrote", ", ".join(ICONS), "and gui/thirst.png")
+    thirst_effect_icon()
+    print("wrote", ", ".join(ICONS), ", gui/thirst.png and mob_effect/thirst.png")
 
 
 if __name__ == "__main__":
