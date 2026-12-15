@@ -17,7 +17,7 @@ from structure_builder import StructureBuilder
 
 OFF = {"north": (0, -1), "south": (0, 1), "east": (1, 0), "west": (-1, 0)}
 # pieces that are allowed to touch other pieces' cells on purpose
-SHARED_OK = {"add_paths", "connect_fences", "fill_sand", "fill_ground"}
+SHARED_OK = {"add_paths", "connect_fences", "fill_sand", "fill_ground", "fill_snow", "fill_grass"}
 
 
 def run(module_name):
@@ -100,9 +100,13 @@ def run(module_name):
         if n.endswith("_door") and props.get("half") == "lower" and not (get(x, y + 1, z) or "").endswith("_door"):
             problems.append(f"porta sem a metade de cima em {(x, y, z)}")
 
+    # a build script can declare overlaps it does on purpose, as (piece, piece) function names
+    allowed = getattr(v, "CHECK_ALLOWED_OVERLAPS", set())
     seen = set()
     for who, prev, pos, name in collisions:
         key = (who, prev)
+        if (who.split("(")[0], prev.split("(")[0]) in allowed:
+            continue
         if key in seen:
             continue
         seen.add(key)

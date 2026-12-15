@@ -61,6 +61,14 @@ const COLORS = {
   water_cauldron: "#4a6fa8", flowering_azalea_leaves: "#6f8a3a", potted_cactus: "#7a4030",
   stripped_spruce_log: "#73583a", jungle_planks: "#a0734f", jungle_stairs: "#a0734f", jungle_fence: "#a0734f",
   stripped_jungle_log: "#ab8457", mud_brick_wall: "#8f6e55", composter: "#7a5a2f",
+  snow: "#f7fafc", snow_block: "#eef3f6", ice: "#9cc0f0", spruce_leaves: "#4a7a4a", podzol: "#6b4a26",
+  stone_bricks: "#7b7b7b", soul_campfire: "#3fd0e0", soul_lantern: "#5fe0f0", anvil: "#444444",
+  grindstone: "#8a8a8a", smithing_table: "#3a3a4a", spruce_fence_gate: "#5a4128",
+  acacia_log: "#676157", stripped_acacia_log: "#ae5d3b", acacia_door: "#a8583a", acacia_trapdoor: "#a8583a",
+  acacia_leaves: "#3f8a22", bamboo_planks: "#d4c45a", green_glazed_terracotta: "#5f8a2a",
+  yellow_glazed_terracotta: "#e8c040", black_glazed_terracotta: "#2a2a2a", target: "#e8d8c8",
+  furnace: "#6a6a6a", brick_slab: "#96503f", tall_grass: "#5d8f3a", brown_terracotta: "#4d3323",
+  red_terracotta: "#8f3d2e", black_carpet: "#222222", orange_bed: "#e07b1a", mud: "#3d3530",
 };
 Object.assign(COLORS, __TINTS__);
 const GROUND = "__GROUND__";
@@ -71,6 +79,9 @@ const SMALL = {  // [width, height] as a fraction of a block, centered horizonta
   dead_bush: [0.7, 0.7], grass: [0.7, 0.6], cactus: [0.85, 1], sugar_cane: [0.6, 1],
   potted_cactus: [0.4, 0.6], white_carpet: [1, 0.08], yellow_carpet: [1, 0.08], orange_carpet: [1, 0.08],
   jungle_fence: [0.3, 1], mud_brick_wall: [0.5, 1],
+  snow: [1, 0.125], soul_campfire: [1, 0.45], soul_lantern: [0.4, 0.5], spruce_fence_gate: [0.3, 0.9],
+  anvil: [0.8, 1], grindstone: [0.6, 0.8],
+  tall_grass: [0.8, 1], black_carpet: [1, 0.08], orange_bed: [1, 0.56],
   brown_carpet: [1, 0.08], red_carpet: [1, 0.08],
   skeleton_skull: [0.5, 0.5], lantern: [0.4, 0.5], torch: [0.15, 0.6],
   campfire: [1, 0.45], brown_bed: [1, 0.56], red_bed: [1, 0.56],
