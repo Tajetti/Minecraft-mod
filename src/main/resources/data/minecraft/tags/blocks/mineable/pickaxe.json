@@ -16,6 +16,8 @@
     "primordial:cave_stone_cracked",
     "primordial:carved_stone_mossy",
     "primordial:carved_stone_cracked",
-    "primordial:wattle_and_daub"
+    "primordial:wattle_and_daub",
+    "primordial:ochre_ore",
+    "primordial:deepslate_ochre_ore"
   ]
 }

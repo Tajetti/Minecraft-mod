@@ -65,6 +65,25 @@ ICONS = {
         "......oooo......",
         "................",
     ]),
+    "ochre_powder": ({"o": (70, 28, 10), "r": (168, 64, 26), "a": (204, 104, 38), "y": (232, 160, 72),
+                      "d": (120, 44, 18)}, [
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        ".......oo.......",
+        "......oyao......",
+        ".....oaayro.....",
+        "....oayarrao....",
+        "...oarayarrro...",
+        "..oraarrardrro..",
+        "..orrdrrrrrdro..",
+        "...oorrddrroo...",
+        ".....oooooo.....",
+        "................",
+    ]),
     "flint_shard": ({"o": (30, 30, 34), "k": (58, 60, 68), "d": (88, 92, 104), "l": (150, 156, 168)}, [
         "................",
         "................",
@@ -150,6 +169,51 @@ def thirst_effect_icon():
     img.save(path)
 
 
+def ochre_ore_overlay():
+    """Ochre spots drawn over the vanilla stone / deepslate texture (transparent elsewhere)."""
+    rows = [
+        "................",
+        "..aa............",
+        ".ayra.......dd..",
+        "..rrd......drad.",
+        "...d.......arya.",
+        "............dd..",
+        "......aa........",
+        ".....ayra.......",
+        ".....rard.......",
+        "......dd........",
+        ".............a..",
+        ".dd.........ayr.",
+        "drad.........rd.",
+        "arya............",
+        ".dd.......aa....",
+        "..........rd....",
+    ]
+    colors = {"a": (204, 104, 38), "y": (236, 168, 80), "r": (168, 64, 26), "d": (110, 40, 16)}
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    for y, row in enumerate(rows):
+        for x, ch in enumerate(row):
+            if ch != ".":
+                img.putpixel((x, y), colors[ch] + (255,))
+    img.save(os.path.join(OUT, "..", "block", "ochre_ore_overlay.png"))
+
+
+def war_paint_effect_icon():
+    """18x18 icon of War Paint: three ochre stripes like paint across a face."""
+    img = Image.new("RGBA", (18, 18), (0, 0, 0, 0))
+    stripes = [(3, (204, 104, 38)), (8, (168, 64, 26)), (13, (232, 160, 72))]
+    for top, color in stripes:
+        for y in range(top, top + 3):
+            for x in range(2, 16):
+                wave = (x // 3) % 2
+                if y - top == 0 and wave:
+                    continue
+                img.putpixel((x, y + (1 if wave else 0)), color + (255,))
+                if y - top == 2:
+                    img.putpixel((x, min(17, y + 1 + (1 if wave else 0))), (90, 34, 12, 255))
+    img.save(os.path.join(OUT, "..", "mob_effect", "war_paint.png"))
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     for name, (palette, rows) in ICONS.items():
@@ -162,6 +226,8 @@ def main():
         img.save(os.path.join(OUT, f"{name}.png"))
     thirst_icons()
     thirst_effect_icon()
+    ochre_ore_overlay()
+    war_paint_effect_icon()
     print("wrote", ", ".join(ICONS), ", gui/thirst.png and mob_effect/thirst.png")
 
 

@@ -30,6 +30,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.FLINT_SHOVEL.get());
                         output.accept(ModItems.FIRE_STARTER.get());
                         output.accept(ModItems.BOILED_WATER.get());
+                        output.accept(ModItems.OCHRE_POWDER.get());
                         output.accept(ModItems.TOTEM_STONE_SUN.get());
                         output.accept(ModItems.TOTEM_STONE_MOON.get());
                         output.accept(ModItems.TOTEM_STONE_HEAT.get());

@@ -5,6 +5,7 @@ import com.alvaro.primordial.item.custom.BoiledWaterItem;
 import com.alvaro.primordial.item.custom.BroomItem;
 import com.alvaro.primordial.item.custom.FireStarterItem;
 import com.alvaro.primordial.item.custom.HeatTotemStoneItem;
+import com.alvaro.primordial.item.custom.OchrePowderItem;
 import com.alvaro.primordial.item.custom.MoonTotemStoneItem;
 import com.alvaro.primordial.item.custom.SunTotemStoneItem;
 import com.alvaro.primordial.item.custom.ThunderTotemStoneItem;
@@ -80,6 +81,9 @@ public class ModItems {
 
     public static final RegistryObject<Item> BOILED_WATER =
             ITEMS.register("boiled_water", () -> new BoiledWaterItem(new Item.Properties().stacksTo(1)));
+
+    public static final RegistryObject<Item> OCHRE_POWDER =
+            ITEMS.register("ochre_powder", () -> new OchrePowderItem(new Item.Properties()));
 
     public static final RegistryObject<Item> SWORD_INVISIBLE =
             ITEMS.register("sword_invisible",

@@ -59,5 +59,10 @@
   "item.primordial.fire_starter": "Acendedor de Fogo",
   "item.primordial.boiled_water": "Água Fervida",
   "item.primordial.boiled_water.hint": "Pode beber sem medo",
-  "effect.primordial.thirst": "Sede"
+  "effect.primordial.thirst": "Sede",
+  "block.primordial.ochre_ore": "Minério de Ocre",
+  "block.primordial.deepslate_ochre_ore": "Minério de Ocre de Ardósia",
+  "item.primordial.ochre_powder": "Pó de Ocre",
+  "item.primordial.ochre_powder.hint": "Clique direito: pintura de guerra, +dano e +velocidade por 3 min",
+  "effect.primordial.war_paint": "Pintura de Guerra"
 }

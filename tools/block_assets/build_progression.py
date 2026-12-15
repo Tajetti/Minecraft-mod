@@ -27,12 +27,16 @@ ITEMS = {
     "flint_shovel": ("handheld", "Flint Shovel", "Pá de Sílex"),
     "fire_starter": ("generated", "Fire Starter", "Acendedor de Fogo"),
     "boiled_water": ("generated", "Boiled Water", "Água Fervida"),
+    "ochre_powder": ("generated", "Ochre Powder", "Pó de Ocre"),
 }
 
 # extra names: tooltips and the Thirst effect
 EXTRA_NAMES = {
     "item.primordial.boiled_water.hint": ("Safe to drink", "Pode beber sem medo"),
     "effect.primordial.thirst": ("Thirst", "Sede"),
+    "item.primordial.ochre_powder.hint": ("Right click: war paint, +damage and +speed for 3 min",
+                                          "Clique direito: pintura de guerra, +dano e +velocidade por 3 min"),
+    "effect.primordial.war_paint": ("War Paint", "Pintura de Guerra"),
 }
 
 # a water bottle (the potion item with Potion: water) boiled on a campfire or in a furnace
@@ -58,6 +62,12 @@ RECIPES = {
                      "ingredients": [S, S, C], "result": {"item": "primordial:fire_starter"}},
     "boiled_water_campfire": {"type": "minecraft:campfire_cooking", "category": "misc", "ingredient": WATER_BOTTLE,
                               "result": "primordial:boiled_water", "experience": 0.1, "cookingtime": 400},
+    "ochre_powder_from_smelting": {"type": "minecraft:smelting", "category": "misc",
+                                   "ingredient": [{"item": "primordial:ochre_ore"}, {"item": "primordial:deepslate_ochre_ore"}],
+                                   "result": "primordial:ochre_powder", "experience": 0.2, "cookingtime": 200},
+    "orange_dye_from_ochre": {"type": "minecraft:crafting_shapeless", "category": "misc", "group": "orange_dye",
+                              "ingredients": [{"item": "primordial:ochre_powder"}],
+                              "result": {"item": "minecraft:orange_dye"}},
     "boiled_water_smelting": {"type": "minecraft:smelting", "category": "misc", "ingredient": WATER_BOTTLE,
                               "result": "primordial:boiled_water", "experience": 0.1, "cookingtime": 200},
 }

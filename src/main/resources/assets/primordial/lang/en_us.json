@@ -59,5 +59,10 @@
   "item.primordial.fire_starter": "Fire Starter",
   "item.primordial.boiled_water": "Boiled Water",
   "item.primordial.boiled_water.hint": "Safe to drink",
-  "effect.primordial.thirst": "Thirst"
+  "effect.primordial.thirst": "Thirst",
+  "block.primordial.ochre_ore": "Ochre Ore",
+  "block.primordial.deepslate_ochre_ore": "Deepslate Ochre Ore",
+  "item.primordial.ochre_powder": "Ochre Powder",
+  "item.primordial.ochre_powder.hint": "Right click: war paint, +damage and +speed for 3 min",
+  "effect.primordial.war_paint": "War Paint"
 }

@@ -6,7 +6,9 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.CarpetBlock;
+import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
@@ -105,6 +107,12 @@ public class ModBlocks {
     public static final RegistryObject<Block> LOOSE_BONE = register("loose_bone",
             () -> new DecorBlock(BlockBehaviour.Properties.copy(Blocks.BONE_BLOCK).noCollission().instabreak(),
                     1, 0, 1, 15, 2, 15));
+
+    // ochre ore (Ochre Powder for war paint): in stone and deepslate, most common in the badlands
+    public static final RegistryObject<Block> OCHRE_ORE = register("ochre_ore",
+            () -> new DropExperienceBlock(BlockBehaviour.Properties.copy(Blocks.COPPER_ORE), UniformInt.of(1, 3)));
+    public static final RegistryObject<Block> DEEPSLATE_OCHRE_ORE = register("deepslate_ochre_ore",
+            () -> new DropExperienceBlock(BlockBehaviour.Properties.copy(Blocks.DEEPSLATE_COPPER_ORE), UniformInt.of(1, 3)));
 
     private static BlockBehaviour.Properties wood() {
         return BlockBehaviour.Properties.copy(Blocks.SPRUCE_PLANKS);

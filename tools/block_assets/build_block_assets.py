@@ -72,6 +72,10 @@ BLOCKS = {
     "fallen_winged_totem": ("rack", {"model": "fallen_winged_totem"}, "Fallen Winged Totem", "Totem Alado Caído"),
     "winged_totem": ("rack", {"model": "winged_totem"}, "Winged Totem", "Totem Alado"),
     "loose_bone": ("rack", {"model": "loose_bone"}, "Loose Bone", "Osso Solto"),
+    "ochre_ore": ("ore", {"base": "minecraft:block/stone", "overlay": "ochre_ore_overlay", "drop": "ochre_powder"},
+                  "Ochre Ore", "Minério de Ocre"),
+    "deepslate_ochre_ore": ("ore", {"base": "minecraft:block/deepslate", "overlay": "ochre_ore_overlay",
+                                    "drop": "ochre_powder"}, "Deepslate Ochre Ore", "Minério de Ocre de Ardósia"),
 }
 
 # 3D models of the racks, built along the x axis with their front facing north (0..16 = one block)
@@ -348,6 +352,17 @@ def build_block(name, kind, t):
         rot = {"north": 0, "east": 90, "south": 180, "west": 270}
         states = {"variants": {f"facing={f}": {"model": f"{NS}:block/{name}", **({"y": y} if y else {})}
                                for f, y in rot.items()}}
+    elif kind == "ore":
+        # vanilla stone underneath, ochre spots on top (no copy of the vanilla texture in the mod)
+        def layer(texture):
+            return {"from": [0, 0, 0], "to": [16, 16, 16], "faces": {
+                f: {"texture": texture, "cullface": f} for f in FACES}}
+        write(ASSETS, f"models/block/{name}.json", {
+            "parent": "minecraft:block/block", "render_type": "minecraft:cutout",
+            "textures": {"particle": tex(t["base"]), "base": tex(t["base"]), "overlay": tex(t["overlay"])},
+            "elements": [layer("#base"), layer("#overlay")],
+        })
+        states = {"variants": {"": variant(name)}}
     elif kind == "carpet":
         model(name, "minecraft:block/carpet", {"wool": tex(t["wool"])})
         states = {"variants": {"": variant(name)}}
@@ -379,8 +394,20 @@ def build_block(name, kind, t):
                              "properties": {"type": "double"}}]},
             {"function": "minecraft:explosion_decay"},
         ]
+    if kind == "ore":
+        # silk touch: the ore itself; otherwise 2-4 powder, more with fortune
+        entry = {"type": "minecraft:alternatives", "children": [
+            {"type": "minecraft:item", "name": f"{NS}:{name}", "conditions": [{
+                "condition": "minecraft:match_tool", "predicate": {"enchantments": [
+                    {"enchantment": "minecraft:silk_touch", "levels": {"min": 1}}]}}]},
+            {"type": "minecraft:item", "name": f"{NS}:{t['drop']}", "functions": [
+                {"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 2.0, "max": 4.0}},
+                {"function": "minecraft:apply_bonus", "enchantment": "minecraft:fortune",
+                 "formula": "minecraft:ore_drops"},
+                {"function": "minecraft:explosion_decay"}]},
+        ]}
     pool = {"rolls": 1.0, "bonus_rolls": 0.0, "entries": [entry]}
-    if kind != "slab":
+    if kind not in ("slab", "ore"):
         pool["conditions"] = [{"condition": "minecraft:survives_explosion"}]
     write(DATA, f"{NS}/loot_tables/blocks/{name}.json",
           {"type": "minecraft:block", "pools": [pool], "random_sequence": f"{NS}:blocks/{name}"})
