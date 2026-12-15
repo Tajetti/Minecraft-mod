@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "primordial:block/fallen_winged_totem"
+    },
+    "facing=east": {
+      "model": "primordial:block/fallen_winged_totem",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "primordial:block/fallen_winged_totem",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "primordial:block/fallen_winged_totem",
+      "y": 270
+    }
+  }
+}

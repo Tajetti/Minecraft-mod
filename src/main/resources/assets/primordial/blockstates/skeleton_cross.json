@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "primordial:block/skeleton_cross"
+    },
+    "facing=east": {
+      "model": "primordial:block/skeleton_cross",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "primordial:block/skeleton_cross",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "primordial:block/skeleton_cross",
+      "y": 270
+    }
+  }
+}

@@ -24,6 +24,7 @@ import random
 from preview import write_preview
 from structure_builder import StructureBuilder, byte
 from village_common import (
+    add_spear_racks,
     CAMPFIRE, DIRS, ROT_FOR_DOOR, SLAB, Local, connect_fences, container_loot, stairs,
 )
 
@@ -166,8 +167,8 @@ def add_desert_house(s, cx, cz, door_side, hx, hz, rng, chimney, vines=(), named
     L.add(hx - 1, 1, -(hz - 1), "minecraft:chest", dict(CHEST_PROPS, facing="west"),
           block_entity=chest(rng, HOUSE_CHEST, named_relic))
     L.add(-(hx - 1), 1, -(hz - 1), "minecraft:smoker", {"facing": "east", "lit": "false"})
-    L.add_if_free(0, 1, 0, "minecraft:orange_carpet")
-    L.add_if_free(0, 1, 1, "minecraft:orange_carpet")
+    L.add_if_free(0, 1, 0, "primordial:fur_rug")
+    L.add_if_free(0, 1, 1, "primordial:fur_rug")
     L.add(0, wall_h, 0, "minecraft:lantern", {"hanging": "true", "waterlogged": "false"})
 
     # outside the door, and a wicker basket (composter) at the front corner
@@ -260,7 +261,7 @@ def add_plaza(s, half=5):
         for pz in (-3, 3):
             s.add(px, 1, pz, "minecraft:cut_sandstone")
             s.add(px, 2, pz, "minecraft:cut_sandstone")
-            s.add(px, 3, pz, "minecraft:chiseled_sandstone")
+            s.add(px, 3, pz, "primordial:totem_sun", {"facing": facing_towards(px, pz)})  # Ohr
             s.add(px, 4, pz, "minecraft:lantern", {"hanging": "false", "waterlogged": "false"})
 
     s.add(0, 1, 0, "minecraft:campfire", CAMPFIRE)
@@ -269,6 +270,13 @@ def add_plaza(s, half=5):
     s.add(2, 1, 4, "minecraft:decorated_pot", {"facing": "south"})
     s.add(-4, 1, 2, "minecraft:decorated_pot", {"facing": "west"})
     s.add(4, 1, -2, "minecraft:decorated_pot", {"facing": "east"})
+
+
+def facing_towards(x, z, tx=0, tz=0):
+    dx, dz = tx - x, tz - z
+    if abs(dx) >= abs(dz):
+        return "east" if dx > 0 else "west"
+    return "south" if dz > 0 else "north"
 
 
 def add_paths(s, rng, rects):
@@ -595,6 +603,7 @@ def build():
     add_cactus(s, 22, 4, 3)
     add_cactus(s, -5, 23, 2)
 
+    print('spear racks:', add_spear_racks(s, [(-8, 4, 'east'), (8, -5, 'west'), (-4, -9, 'south')]))
     fill_sand(s, rng, radius=30)
     connect_fences(s)
 

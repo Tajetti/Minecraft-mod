@@ -19,6 +19,7 @@ import random
 from preview import write_preview
 from structure_builder import StructureBuilder
 from village_common import (
+    add_spear_racks,
     CAMPFIRE, DIRS, ROT_FOR_DOOR, SLAB, Local, connect_fences, stairs,
     container_loot as _container_loot,
 )
@@ -172,7 +173,7 @@ def add_house(s, cx, cz, door_side, hx, hz, roof, rng, named_relic=None):
         for k in range(2):
             for dx in range(-(hx - k), hx - k + 1):
                 for dz in range(-(hz - k), hz - k + 1):
-                    L.add(dx, roof_y + k, dz, "minecraft:hay_block", {"axis": "y"})
+                    L.add(dx, roof_y + k, dz, "primordial:thatch")
         top = roof_y + 2
         for dx in (-1, 0, 1):
             for dz in (-1, 0, 1):
@@ -185,7 +186,7 @@ def add_house(s, cx, cz, door_side, hx, hz, roof, rng, named_relic=None):
         while hx - k >= 0 and hz - k >= 0:
             for dx in range(-(hx - k), hx - k + 1):
                 for dz in range(-(hz - k), hz - k + 1):
-                    L.add(dx, roof_y + k, dz, "minecraft:hay_block", {"axis": "y"})
+                    L.add(dx, roof_y + k, dz, "primordial:thatch")
             k += 1
 
     # interior
@@ -197,8 +198,8 @@ def add_house(s, cx, cz, door_side, hx, hz, roof, rng, named_relic=None):
           block_entity=container_loot(rng, "minecraft:chest", HOUSE_CHEST, named_relic))
     if hx >= 3:
         L.add(-(hx - 1), 1, -(hz - 1), "minecraft:crafting_table")
-    L.add_if_free(0, 1, 0, "minecraft:red_carpet")
-    L.add_if_free(1, 1, 0, "minecraft:red_carpet")
+    L.add_if_free(0, 1, 0, "primordial:fur_rug")
+    L.add_if_free(1, 1, 0, "primordial:fur_rug")
     L.add(0, wall_h, 0, "minecraft:lantern", {"hanging": "true", "waterlogged": "false"})
 
     # outside the door
@@ -250,10 +251,9 @@ def add_pavilion(s, cx, cz, front, rng):
 
 
 def add_totem(s, x, z, faces):
-    s.add(x, 1, z, "minecraft:red_glazed_terracotta", {"facing": faces})
-    s.add(x, 2, z, "minecraft:cyan_glazed_terracotta", {"facing": faces})
-    s.add(x, 3, z, "minecraft:orange_glazed_terracotta", {"facing": faces})
-    s.add(x, 4, z, "minecraft:bone_block", {"axis": "y"})
+    for y in (1, 2, 3):
+        s.add(x, y, z, "primordial:totem_pole", {"axis": "y"})
+    s.add(x, 4, z, "primordial:totem_thunder", {"facing": faces})  # Grondu, the tribe's Giant
     rotation = {"south": 0, "west": 4, "north": 8, "east": 12}[faces]
     s.add(x, 5, z, "minecraft:skeleton_skull", {"rotation": str(rotation)})
 
@@ -396,6 +396,7 @@ def build():
     s.add(-5, 1, -9, "minecraft:hay_block", {"axis": "y"})
     s.add(5, 1, -8, "minecraft:barrel", {"facing": "up", "open": "false"})
 
+    print('spear racks:', add_spear_racks(s, [(-6, 4, 'south'), (5, 4, 'south'), (-7, -3, 'east')]))
     fill_ground(s, rng, radius=15)
     connect_fences(s)
 

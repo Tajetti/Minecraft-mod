@@ -84,6 +84,14 @@ def ground_patch(s, rng, cells, density=0.7, plants=0.25):
             s.add(x, 1, z, rng.choice(["minecraft:fern", "minecraft:grass"]))
 
 
+def scatter_bones(s, cells):
+    """Loose bones on free ground cells, each turned a different way."""
+    turns = ["north", "east", "south", "west"]
+    for i, (x, z) in enumerate(cells):
+        if not s.has_block(x, 1, z):
+            s.add(x, 1, z, P + "loose_bone", {"facing": turns[i % 4]})
+
+
 def disc(r):
     return [(x, z) for x in range(-r, r + 1) for z in range(-r, r + 1) if math.hypot(x, z) <= r + 0.3]
 
@@ -108,6 +116,7 @@ def add_menhir_circle(s, rng):
     s.add(0, 1, 0, "minecraft:smooth_stone_slab", {"type": "double", "waterlogged": "false"})
     s.add(1, 1, 0, "minecraft:smooth_stone_slab", SLAB)
     s.add(0, 2, 0, "minecraft:skeleton_skull", {"rotation": "6"})
+    scatter_bones(s, [(-1, 1), (2, -1), (1, 2)])
     ground_patch(s, rng, disc(6), density=0.55)
 
 
@@ -126,10 +135,12 @@ def add_bone_pile(s, rng):
                     s.add(x, y, z, b, {"axis": "y"} if b == "minecraft:bone_block" else None)
     s.add(0, 4, -1, "minecraft:skeleton_skull", {"rotation": "8"})
     s.add(-2, 2, 0, "minecraft:skeleton_skull", {"rotation": "10"})
-    # fallen totem: two poles lying along x and the carved face looking up at its end
+    # fallen winged totem: a pole lying along x and the winged storm-bird head at its end
     s.add(0, 1, 3, P + "totem_pole", {"axis": "x"})
-    s.add(1, 1, 3, P + "totem_pole", {"axis": "x"})
-    s.add(2, 1, 3, P + "totem_fire", {"facing": "up"})
+    s.add(1, 1, 3, P + "fallen_winged_totem", {"facing": "north"})
+    # a skeleton tied to a cross behind the mound
+    s.add(-4, 1, -4, P + "skeleton_cross", {"facing": "south"})
+    scatter_bones(s, [(-1, 5), (3, 1), (-4, 1), (3, -4), (4, 4), (-2, 3)])
     for x, z in ((-1, 5), (3, 5), (-4, 2)):
         s.add(x, 0, z, "minecraft:gravel")
     ground_patch(s, rng, disc(5), density=0.6)
@@ -153,6 +164,7 @@ def add_abandoned_campfire(s, rng):
     s.add(0, 1, -6, P + "drying_rack", {"facing": "south"})
     s.add(1, 1, 4, P + "fur_rug")
     s.add(0, 1, 4, P + "fur_rug")
+    scatter_bones(s, [(-2, 1), (2, -2)])
     ground_patch(s, rng, disc(6), density=0.45)
 
 
@@ -230,6 +242,7 @@ def add_cave_painting(s, rng):
     # campfire in front
     s.add(1, 1, 2, "minecraft:campfire", UNLIT_CAMPFIRE)
     s.add(2, 1, 3, "minecraft:skeleton_skull", {"rotation": "6"})
+    scatter_bones(s, [(0, 3), (3, 2), (-2, 2)])
     for x, z in ((-2, 1), (-1, 1), (0, 1), (1, 1), (2, 1), (3, 1), (0, 2), (2, 2), (1, 3)):
         s.add(x, 0, z, rng.choice(["minecraft:coarse_dirt", "minecraft:gravel", "minecraft:cobblestone"]))
     ground_patch(s, rng, [(x, z) for x, z in disc(5) if z >= 0], density=0.5)

@@ -26,7 +26,7 @@ import random
 
 from preview import write_preview
 from structure_builder import StructureBuilder, byte
-from village_common import CAMPFIRE, SLAB, SOLID_HINTS, connect_fences, container_loot, stairs
+from village_common import add_spear_racks, CAMPFIRE, SLAB, SOLID_HINTS, connect_fences, container_loot, stairs
 
 HERE = os.path.dirname(__file__)
 OUTPUT = os.path.join(HERE, "..", "..", "src", "main", "resources", "data", "primordial",
@@ -225,9 +225,9 @@ def add_house(s, cx, cz, hx, hz, rng, named_relic=None):
         for z in range(cz - hz + 1, cz + hz):
             dx, dz = abs(x - cx), abs(z - cz)
             if dx <= hx - 2 and dz <= hz - 1:
-                s.add(x, deck + 1, z, "minecraft:hay_block", {"axis": "y"})
+                s.add(x, deck + 1, z, "primordial:thatch")
                 if dx <= hx - 3 and dz <= hz - 2:
-                    s.add(x, deck + 2, z, "minecraft:hay_block", {"axis": "y"})
+                    s.add(x, deck + 2, z, "primordial:thatch")
             elif rng.random() < 0.3:
                 s.add(x, deck + 1, z, rng.choice(["minecraft:dead_bush", "minecraft:grass"]))
     rack_y = deck + (3 if hx >= 3 and hz >= 2 else 2)
@@ -244,7 +244,7 @@ def add_house(s, cx, cz, hx, hz, rng, named_relic=None):
     barrel(s, cx + hx - 1, 1, cz + hz - 1, rng)
     s.add(cx - hx + 1, 1, cz + hz - 1, "minecraft:smoker", {"facing": "east", "lit": "false"})
     for dx in (-1, 0, 1):
-        s.add(cx + dx, 1, cz, "minecraft:red_carpet" if dx else "minecraft:orange_carpet")
+        s.add(cx + dx, 1, cz, "primordial:fur_rug")
     s.add(cx, top, cz, "minecraft:lantern", LANTERN_HANG)
 
     # outside
@@ -302,13 +302,16 @@ def add_fire_pit(s, rng):
 
 
 def add_totem(s, x, z, height):
-    pattern = ["minecraft:bricks", "minecraft:white_glazed_terracotta", "minecraft:red_terracotta",
-               "minecraft:white_glazed_terracotta", "minecraft:red_glazed_terracotta",
-               "minecraft:white_terracotta"]
     for y in range(1, height + 1):
-        name = pattern[(y - 1) % len(pattern)]
-        s.add(x, y, z, name, {"facing": "south"} if "glazed" in name else None)
-    s.add(x, height + 1, z, "minecraft:bone_block", {"axis": "y"})
+        s.add(x, y, z, "primordial:totem_pole", {"axis": "y"})
+    s.add(x, height + 1, z, "primordial:totem_fire", {"facing": facing_towards(x, z)})  # Brakka
+
+
+def facing_towards(x, z, tx=0, tz=0):
+    dx, dz = tx - x, tz - z
+    if abs(dx) >= abs(dz):
+        return "east" if dx > 0 else "west"
+    return "south" if dz > 0 else "north"
 
 
 def add_torch_post(s, x, z):
@@ -693,6 +696,7 @@ def build():
         (-10, -12, -9, -9),                                   # barraca listrada
         (2, -13, 18, -11), (6, -20, 8, -14), (17, -19, 18, -14),  # guarita, barraca branca e casinha
     ])
+    print('spear racks:', add_spear_racks(s, [(4, -16, 'south'), (-9, 3, 'east'), (10, 12, 'north')]))
     add_dirt_patches(s, rng, [(0, 16, 7), (-6, 21, 4), (-17, 8, 3), (20, 13, 4), (-12, 10, 3),
                               (12, 14, 3), (-2, -14, 3), (24, -4, 3), (-30, -4, 3)])
     fill_red_sand(s, rng)

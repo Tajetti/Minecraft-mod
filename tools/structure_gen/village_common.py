@@ -98,3 +98,19 @@ def connect_fences(s, solid_hints=SOLID_HINTS):
                 connects = n.endswith("_fence") or n.endswith("_fence_gate") or any(h in n for h in solid_hints)
             new_props[direction] = "true" if connects else "false"
         s.add(x, y, z, name, new_props)
+
+
+def add_spear_racks(s, candidates):
+    """Two spear racks side by side at the first candidate (x, z, facing) whose two cells and the
+    cells in front/behind are free; racks run along x for north/south facing, along z otherwise."""
+    for x, z, facing in candidates:
+        along_x = facing in ("north", "south")
+        cells = [(x, z), (x + 1, z)] if along_x else [(x, z), (x, z + 1)]
+        around = [(cx + dx, cz + dz) for cx, cz in cells for dx, dz in
+                  (((0, 1), (0, -1)) if along_x else ((1, 0), (-1, 0)))]
+        if all(not s.has_block(cx, y, cz) for cx, cz in cells for y in (1, 2)) and \
+                all(not s.has_block(cx, 1, cz) for cx, cz in around):
+            for cx, cz in cells:
+                s.add(cx, 1, cz, "primordial:spear_rack", {"facing": facing})
+            return (x, z)
+    return None

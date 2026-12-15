@@ -95,6 +95,15 @@ public class ModBlocks {
     public static final RegistryObject<Block> SPEAR_RACK = register("spear_rack",
             () -> new RackBlock(wood()));
 
+    // remains: a skeleton tied to a wooden cross (two blocks tall), a fallen winged totem and loose bones
+    public static final RegistryObject<Block> SKELETON_CROSS = register("skeleton_cross",
+            () -> new DecorBlock(wood(), 5, 0, 5, 11, 16, 11));
+    public static final RegistryObject<Block> FALLEN_WINGED_TOTEM = register("fallen_winged_totem",
+            () -> new DecorBlock(wood(), 0, 0, 2, 16, 12, 14));
+    public static final RegistryObject<Block> LOOSE_BONE = register("loose_bone",
+            () -> new DecorBlock(BlockBehaviour.Properties.copy(Blocks.BONE_BLOCK).noCollission().instabreak(),
+                    1, 0, 1, 15, 2, 15));
+
     private static BlockBehaviour.Properties wood() {
         return BlockBehaviour.Properties.copy(Blocks.SPRUCE_PLANKS);
     }

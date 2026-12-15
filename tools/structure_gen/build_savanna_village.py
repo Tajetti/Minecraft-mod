@@ -24,7 +24,7 @@ import random
 
 from preview import write_preview
 from structure_builder import StructureBuilder, byte
-from village_common import CAMPFIRE, ROT_FOR_DOOR, SLAB, Local, connect_fences, container_loot, stairs
+from village_common import add_spear_racks, CAMPFIRE, ROT_FOR_DOOR, SLAB, Local, connect_fences, container_loot, stairs
 
 HERE = os.path.dirname(__file__)
 OUTPUT = os.path.join(HERE, "..", "..", "src", "main", "resources", "data", "primordial",
@@ -112,10 +112,10 @@ def add_hay_pyramid(L, y, half, spike=True):
     while half - k >= 0:
         for dx in range(-(half - k), half - k + 1):
             for dz in range(-(half - k), half - k + 1):
-                L.add(dx, y + k, dz, "minecraft:hay_block", {"axis": "y"})
+                L.add(dx, y + k, dz, "primordial:thatch")
         k += 1
     if spike:
-        L.add(0, y + k, 0, "minecraft:hay_block", {"axis": "y"})
+        L.add(0, y + k, 0, "primordial:thatch")
 
 
 def add_stilt_house(s, cx, cz, door_side, rng, half=3, walls="minecraft:terracotta",
@@ -197,7 +197,7 @@ def add_stilt_house(s, cx, cz, door_side, rng, half=3, walls="minecraft:terracot
         L.add(half - 1, floor + 1, -(half - 1), "minecraft:barrel", {"facing": "up", "open": "false"},
               block_entity=barrel(rng))
     L.add(0, wall_top, 0, "minecraft:lantern", LANTERN_HANG)
-    L.add(0, floor + 1, 0, "minecraft:yellow_carpet")
+    L.add(0, floor + 1, 0, "primordial:fur_rug")
     # a pot on the deck next to the door (only where the deck is wide enough)
     if half + 1 < d:
         L.add(2, floor + 1, -half - 1, "minecraft:decorated_pot", {"facing": "north"})
@@ -311,13 +311,17 @@ def add_plaza(s, rng):
 
 
 def add_totem(s, x, z):
-    blocks = [("minecraft:acacia_log", {"axis": "y"}), ("minecraft:red_glazed_terracotta", {"facing": "south"}),
-              ("minecraft:yellow_glazed_terracotta", {"facing": "south"}),
-              ("minecraft:green_glazed_terracotta", {"facing": "south"}),
-              ("minecraft:black_glazed_terracotta", {"facing": "south"}),
-              ("minecraft:stripped_acacia_log", {"axis": "y"})]
+    blocks = [("primordial:totem_pole", {"axis": "y"})] * 5 + \
+             [("primordial:totem_hunter", {"facing": facing_towards(x, z)})]  # Urak
     for y, (name, props) in enumerate(blocks, start=1):
         s.add(x, y, z, name, props)
+
+
+def facing_towards(x, z, tx=0, tz=0):
+    dx, dz = tx - x, tz - z
+    if abs(dx) >= abs(dz):
+        return "east" if dx > 0 else "west"
+    return "south" if dz > 0 else "north"
 
 
 def add_kitchen(s, cx, cz, rng):
@@ -340,12 +344,8 @@ def add_kitchen(s, cx, cz, rng):
 
 
 def add_drying_rack(s, x, z):
-    for xx in (x - 1, x + 1):
-        for y in (1, 2, 3):
-            s.add(xx, y, z, "minecraft:acacia_fence")
-    s.add(x, 3, z, "minecraft:acacia_fence")
-    s.add(x, 2, z, "minecraft:acacia_trapdoor", {"facing": "south", "half": "top", "open": "true",
-                                                   "powered": "false", "waterlogged": "false"})
+    for xx in (x - 1, x, x + 1):
+        s.add(xx, 1, z, "primordial:drying_rack", {"facing": "south"})
     s.add(x + 2, 1, z + 1, "minecraft:hay_block", {"axis": "y"})
 
 
@@ -523,6 +523,7 @@ def build():
         (6, 5, 11, 9),                                          # píer
         (-4, 8, -3, 14),                                        # curral do camelo
     ])
+    print('spear racks:', add_spear_racks(s, [(-6, -14, 'east'), (-11, 8, 'north'), (7, 9, 'north')]))
     fill_grass(s, rng, 0, -4, 34)
     connect_fences(s)
 

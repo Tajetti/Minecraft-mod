@@ -68,6 +68,9 @@ BLOCKS = {
     "wattle_and_daub": ("cube", {"all": "wattle_and_daub"}, "Wattle and Daub", "Pau-a-pique"),
     "drying_rack": ("rack", {"model": "drying_rack"}, "Drying Rack", "Varal de Secagem"),
     "spear_rack": ("rack", {"model": "spear_rack"}, "Spear Rack", "Suporte de Lanças"),
+    "skeleton_cross": ("rack", {"model": "skeleton_cross"}, "Skeleton on a Cross", "Esqueleto na Cruz"),
+    "fallen_winged_totem": ("rack", {"model": "fallen_winged_totem"}, "Fallen Winged Totem", "Totem Alado Caído"),
+    "loose_bone": ("rack", {"model": "loose_bone"}, "Loose Bone", "Osso Solto"),
 }
 
 # 3D models of the racks, built along the x axis with their front facing north (0..16 = one block)
@@ -104,6 +107,88 @@ def box(frm, to, texture, full=False):
     return {"from": frm, "to": to, "faces": {f: {"texture": texture, "uv": uv} for f, uv in faces.items()}}
 
 
+def with_face(element, face, texture, uv=None):
+    element["faces"][face] = {"texture": texture, "uv": uv or [0, 0, 16, 16]}
+    return element
+
+
+def rotated_y(element, angle, origin=(8, 0, 8)):
+    element["rotation"] = {"origin": list(origin), "axis": "y", "angle": angle}
+    return element
+
+
+BONE = "minecraft:block/bone_block_side"
+
+
+def rotated_x(element, angle, origin):
+    element["rotation"] = {"origin": list(origin), "axis": "x", "angle": angle}
+    return element
+
+
+def skeleton_cross():
+    """Crucified skeleton on a Latin cross of spruce (2 blocks tall), facing north: arms stretched
+    along the crossbar and tied at the wrists, body hanging straight, head dropped forward, legs
+    together with the feet on a small wooden ledge."""
+    els = [
+        box([7, 0, 7], [9, 32, 9], "#post"),
+        box([0, 24, 7], [16, 26, 9], "#bar"),
+        box([6, 3, 5], [10, 4, 7], "#bar"),                                       # foot ledge
+        # head, dropped forward
+        rotated_x(with_face(box([6.5, 26, 4.5], [9.5, 29.5, 7], "#bone"), "north", "#skull"), -22.5, [8, 26, 7]),
+        box([7.5, 25, 6], [8.5, 26, 7], "#bone"),                                 # neck
+        # arms stretched along the bar, hands at its ends
+        box([1.5, 24.5, 6], [7, 25.5, 7], "#bone"),
+        box([9, 24.5, 6], [14.5, 25.5, 7], "#bone"),
+        box([0.5, 24, 6], [1.5, 26, 7], "#bone"),
+        box([14.5, 24, 6], [15.5, 26, 7], "#bone"),
+        box([2, 23.5, 5.6], [3.5, 26.5, 6], "#rope"),                             # wrists tied
+        box([12.5, 23.5, 5.6], [14, 26.5, 6], "#rope"),
+        # torso hanging straight
+        box([7.5, 14, 6], [8.5, 25, 7], "#bone"),                                 # spine
+        box([5.5, 23, 5.5], [10.5, 24, 7], "#bone"),                              # collarbones
+        box([5.5, 21, 5.5], [10.5, 22, 7], "#bone"),                              # ribs
+        box([6, 19, 5.5], [10, 20, 7], "#bone"),
+        box([6.5, 17, 5.5], [9.5, 18, 7], "#bone"),
+        box([6, 13, 5.5], [10, 14.5, 7], "#bone"),                                # pelvis
+        # legs together down to the ledge
+        box([7, 4, 6], [7.8, 13, 7], "#bone"),
+        box([8.2, 4, 6], [9, 13, 7], "#bone"),
+        box([6.8, 4, 5], [9.2, 5, 6], "#bone"),                                   # feet
+        box([7.4, 4, 4.8], [8.6, 6, 5.2], "#rope"),                               # ankles tied
+    ]
+    return {"textures": {"particle": SPRUCE_LOG, "post": SPRUCE_LOG, "bar": STRIPPED_SPRUCE, "bone": BONE,
+                         "skull": "primordial:block/skull_face", "rope": "minecraft:block/brown_wool"},
+            "elements": els}
+
+
+def fallen_winged_totem():
+    """A carved totem lying along x with the storm-bird face looking up and wooden wings on both sides."""
+    els = [
+        with_face(with_face(with_face(box([0, 0, 2], [16, 12, 14], "#side"), "up", "#face"),
+                            "east", "#end"), "west", "#end"),
+        box([3, 0, -4], [14, 3, 2], "#wing"),
+        box([5, 0, -8], [14, 2, -4], "#wing"),
+        box([8, 0, -11], [14, 1, -8], "#wing"),
+        box([3, 0, 14], [14, 3, 20], "#wing"),
+        box([5, 0, 20], [14, 2, 24], "#wing"),
+        box([8, 0, 24], [14, 1, 27], "#wing"),
+    ]
+    return {"textures": {"particle": "primordial:block/totem_side", "side": "primordial:block/totem_side",
+                         "face": "primordial:block/totem_thunder", "end": STRIPPED_SPRUCE_TOP,
+                         "wing": "minecraft:block/spruce_planks"},
+            "elements": els}
+
+
+def loose_bone():
+    """A single bone lying on the ground, at an angle."""
+    els = [
+        box([3, 0, 7.25], [13, 1.5, 8.75], "#bone"),
+        box([1.5, 0, 6.5], [3.5, 2, 9.5], "#bone"),
+        box([12.5, 0, 6.5], [14.5, 2, 9.5], "#bone"),
+    ]
+    return {"textures": {"particle": BONE, "bone": BONE}, "elements": [rotated_y(e, 22.5) for e in els]}
+
+
 def spear(x):
     """Wooden shaft, a leather lashing and a two-step knapped flint point."""
     return [
@@ -137,13 +222,16 @@ RACK_MODELS = {
             box([0, 10, 7], [16, 12, 9], "#plank"),
         ] + [e for x in (4, 8, 12) for e in spear(x)],
     },
+    "skeleton_cross": skeleton_cross(),
+    "fallen_winged_totem": fallen_winged_totem(),
+    "loose_bone": loose_bone(),
 }
 
 
 # which tool breaks each block fastest (and is needed for stone to drop)
-AXE = [n for n in BLOCKS if n.startswith("totem") or n.endswith("_rack")]
+AXE = [n for n in BLOCKS if n.startswith("totem") or n.endswith("_rack") or n in ("skeleton_cross", "fallen_winged_totem")]
 HOE = [n for n in BLOCKS if n.startswith("thatch")]
-NO_TOOL = ["fur_rug"]
+NO_TOOL = ["fur_rug", "loose_bone"]
 PICKAXE = [n for n in BLOCKS if n not in AXE + HOE + NO_TOOL]
 
 

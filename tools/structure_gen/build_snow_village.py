@@ -24,7 +24,7 @@ import random
 
 from preview import write_preview
 from structure_builder import StructureBuilder, byte
-from village_common import CAMPFIRE, ROT_FOR_DOOR, SLAB, Local, connect_fences, container_loot, stairs
+from village_common import add_spear_racks, CAMPFIRE, ROT_FOR_DOOR, SLAB, Local, connect_fences, container_loot, stairs
 
 HERE = os.path.dirname(__file__)
 OUTPUT = os.path.join(HERE, "..", "..", "src", "main", "resources", "data", "primordial",
@@ -177,7 +177,7 @@ def add_longhouse(s, cx, cz, door_side, rng):
         L.add(-2, 1, dz, "minecraft:spruce_stairs", stairs("west"))
         L.add(2, 1, dz, "minecraft:spruce_stairs", stairs("east"))
     for dz in (-3, 3):
-        L.add(0, 1, dz, "minecraft:white_carpet")
+        L.add(0, 1, dz, "primordial:fur_rug")
     for dz in (-3, 3):
         L.add(0, ridge_y - 1, dz, "minecraft:lantern", LANTERN_HANG)
 
@@ -225,8 +225,8 @@ def add_roundhouse(s, cx, cz, door_side, rng):
     L.add(2, 1, 1, "minecraft:chest", dict(CHEST_PROPS, facing="west"),
           block_entity=loot(rng, "minecraft:chest", HOUSE_CHEST, "chave"))
     L.add(0, 1, 3, "minecraft:barrel", {"facing": "up", "open": "false"}, block_entity=barrel(rng))
-    L.add(0, 1, 0, "minecraft:brown_carpet")
-    L.add(1, 1, 0, "minecraft:brown_carpet")
+    L.add(0, 1, 0, "primordial:fur_rug")
+    L.add(1, 1, 0, "primordial:fur_rug")
     L.add(0, top - 2, 0, "minecraft:lantern", LANTERN_HANG)
 
 
@@ -235,7 +235,7 @@ def add_thatch_roof(s, x0, z0, x1, z1, y, tiers=2):
     for t in range(tiers):
         for x in range(x0 + t, x1 - t + 1):
             for z in range(z0 + t, z1 - t + 1):
-                s.add(x, y + t, z, "minecraft:hay_block", {"axis": "y"})
+                s.add(x, y + t, z, "primordial:thatch")
 
 
 def add_posts(s, cells, height, block="minecraft:spruce_log"):
@@ -265,8 +265,8 @@ def add_market(s, cx, cz, rng):
     s.add(cx + 1, 1, cz - 1, "minecraft:smoker", {"facing": "south", "lit": "false"})
     s.add(cx + 2, 1, cz - 1, "minecraft:hay_block", {"axis": "y"})
     s.add(cx + 2, 2, cz - 1, "minecraft:hay_block", {"axis": "y"})
-    s.add(cx - 2, 1, cz + 1, "minecraft:white_carpet")
-    s.add(cx - 1, 1, cz + 1, "minecraft:white_carpet")
+    s.add(cx - 2, 1, cz + 1, "primordial:fur_rug")
+    s.add(cx - 1, 1, cz + 1, "primordial:fur_rug")
     add_sled(s, cx + 1, cz + 1, rng)
 
 
@@ -382,10 +382,17 @@ def add_fire_pit(s):
 
 
 def add_totem(s, x, z):
-    for y, block in ((1, "minecraft:spruce_log"), (2, "minecraft:stripped_spruce_log"),
-                     (3, "minecraft:spruce_log"), (4, "minecraft:stripped_spruce_log")):
-        s.add(x, y, z, block, {"axis": "y"})
+    for y in (1, 2, 3):
+        s.add(x, y, z, "primordial:totem_pole", {"axis": "y"})
+    s.add(x, 4, z, "primordial:totem_moon", {"facing": facing_towards(x, z)})  # Mahra
     s.add(x, 5, z, "minecraft:skeleton_skull", {"rotation": "0"})
+
+
+def facing_towards(x, z, tx=0, tz=0):
+    dx, dz = tx - x, tz - z
+    if abs(dx) >= abs(dz):
+        return "east" if dx > 0 else "west"
+    return "south" if dz > 0 else "north"
 
 
 def add_lantern_post(s, x, z):
@@ -395,14 +402,10 @@ def add_lantern_post(s, x, z):
 
 
 def add_drying_rack(s, x, z, along_x=True):
-    """Two posts and a top bar with hides (open trapdoors) hanging from it."""
-    ends = [(x - 1, z), (x + 1, z)] if along_x else [(x, z - 1), (x, z + 1)]
-    for ex, ez in ends:
-        for y in (1, 2, 3):
-            s.add(ex, y, ez, "minecraft:spruce_fence")
-    s.add(x, 3, z, "minecraft:spruce_fence")
-    s.add(x, 2, z, "minecraft:spruce_trapdoor", {"facing": "south" if along_x else "east", "half": "top",
-                                                   "open": "true", "powered": "false", "waterlogged": "false"})
+    """Three drying racks in a row with hides stretched on them."""
+    cells = [(x - 1, z), (x, z), (x + 1, z)] if along_x else [(x, z - 1), (x, z), (x, z + 1)]
+    for cx, cz in cells:
+        s.add(cx, 1, cz, "primordial:drying_rack", {"facing": "south" if along_x else "east"})
 
 
 def add_deck(s, x0, z0, x1, z1, rng):
@@ -428,7 +431,7 @@ def add_deck(s, x0, z0, x1, z1, rng):
     for dx in range(4):
         for dz in range(3):
             border = dx in (0, 3) or dz in (0, 2)
-            s.add(x0 + 2 + dx, 2, z0 + 2 + dz, "minecraft:white_carpet" if border else "minecraft:brown_carpet")
+            s.add(x0 + 2 + dx, 2, z0 + 2 + dz, "primordial:fur_rug")
     for dx in range(4):
         for dz in range(3):
             color = ["red", "brown", "white"][(dx + dz) % 3]
@@ -537,7 +540,7 @@ def fill_snow(s, cx, cz, radius):
                 s.add(x, 0, z, "minecraft:snow_block")
 
 
-SNOW_HOLDS = ("planks", "_log", "cobblestone", "stone_bricks", "hay_block", "leaves", "barrel")
+SNOW_HOLDS = ("planks", "_log", "cobblestone", "stone_bricks", "hay_block", "thatch", "leaves", "barrel", "totem_")
 
 
 def cover_with_snow(s, rng, deck_cells):
@@ -615,6 +618,7 @@ def build():
         (3, 5, 5, 10),                                          # deck
         (2, 13, 5, 19),                                         # portão da paliçada
     ])
+    print('spear racks:', add_spear_racks(s, [(-10, 5, 'east'), (8, 5, 'west'), (-5, -9, 'south')]))
     fill_snow(s, -1, -5, 34)
     connect_fences(s)
     deck_cells = {(x, z) for x in range(deck[0], deck[2] + 1) for z in range(deck[1], deck[3] + 1)}

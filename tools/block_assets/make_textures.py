@@ -3,6 +3,7 @@
 
   spear_tip.png      knapped flint point: dark blue-gray facets with light chipped edges
   drying_hide.png    the fur rug cut into an animal pelt shape (body + 4 legs), transparent around it
+  skull_face.png     front of a weathered skull: eye sockets, nose hole and teeth
 """
 import math
 import os
@@ -47,7 +48,33 @@ def drying_hide():
     rug.save(os.path.join(OUT, "drying_hide.png"))
 
 
+def skull_face():
+    size = 16
+    bone, shade, dark, crack = (226, 216, 190), (196, 184, 156), (46, 38, 32), (168, 156, 130)
+    img = Image.new("RGB", (size, size), bone)
+    px = img.load()
+    for y in range(size):
+        for x in range(size):
+            if x in (0, 15) or y in (0, 15) or (y >= 11 and x in (1, 14)):
+                px[x, y] = shade
+    for ex in (3, 10):  # eye sockets, darker in the middle
+        for y in range(4, 8):
+            for x in range(ex, ex + 3):
+                px[x, y] = dark
+        px[ex, 4] = shade
+        px[ex + 2, 4] = shade
+    for x, y in ((7, 9), (8, 9), (7, 10), (8, 10)):  # nose
+        px[x, y] = dark
+    for x in range(4, 12):  # teeth
+        px[x, 12] = dark if x % 2 else bone
+        px[x, 13] = shade
+    for x, y in ((12, 1), (12, 2), (13, 3), (2, 9), (3, 10)):  # cracks
+        px[x, y] = crack
+    img.save(os.path.join(OUT, "skull_face.png"))
+
+
 if __name__ == "__main__":
     spear_tip()
     drying_hide()
-    print("wrote spear_tip.png and drying_hide.png")
+    skull_face()
+    print("wrote spear_tip.png, drying_hide.png and skull_face.png")
