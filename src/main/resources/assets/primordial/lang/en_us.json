@@ -66,5 +66,7 @@
   "item.primordial.ochre_powder.hint": "Right click: war paint, +damage and +speed for 3 min",
   "effect.primordial.war_paint": "War Paint",
   "item.primordial.totem_stone_shard": "Totem Stone Shard",
-  "item.primordial.totem_stone_shard.hint": "A shard of the Giants' power, chipped from carved stones"
+  "item.primordial.totem_stone_shard.hint": "A shard of the Giants' power, chipped from carved stones",
+  "item.primordial.flint_spear": "Flint Spear",
+  "entity.primordial.thrown_spear": "Flint Spear"
 }

@@ -29,6 +29,7 @@ ITEMS = {
     "boiled_water": ("generated", "Boiled Water", "Água Fervida"),
     "ochre_powder": ("generated", "Ochre Powder", "Pó de Ocre"),
     "totem_stone_shard": ("generated", "Totem Stone Shard", "Lasca de Pedra-Totem"),
+    "flint_spear": ("handheld", "Flint Spear", "Lança de Sílex"),
     "sword_invisible": ("handheld", "Shadowless Blade", "Lâmina Sem-Sombra"),
 }
 
@@ -39,6 +40,7 @@ EXTRA_NAMES = {
     "item.primordial.ochre_powder.hint": ("Right click: war paint, +damage and +speed for 3 min",
                                           "Clique direito: pintura de guerra, +dano e +velocidade por 3 min"),
     "effect.primordial.war_paint": ("War Paint", "Pintura de Guerra"),
+    "entity.primordial.thrown_spear": ("Flint Spear", "Lança de Sílex"),
     "item.primordial.totem_stone_shard.hint": ("A shard of the Giants' power, chipped from carved stones",
                                                "Fragmento do poder dos Gigantes, lascado das pedras entalhadas"),
 }
@@ -73,6 +75,10 @@ RECIPES = {
                               "ingredients": [{"item": "primordial:ochre_powder"}],
                               "result": {"item": "minecraft:orange_dye"}},
     # the Shadowless Blade: a sword with a cross guard, made of four Totem Stone Shards on a stick
+    # throwing spear: flint tip, cord binding, two sticks for a long shaft
+    "flint_spear": {"type": "minecraft:crafting_shaped", "category": "equipment",
+                    "pattern": ["  F", "CS ", "S  "], "key": {"F": F, "C": C, "S": S},
+                    "result": {"item": "primordial:flint_spear"}},
     "shadowless_blade": {"type": "minecraft:crafting_shaped", "category": "equipment",
                          "pattern": [" T ", "TTT", " S "], "key": {"T": {"item": "primordial:totem_stone_shard"}, "S": S},
                          "result": {"item": "primordial:sword_invisible"}},

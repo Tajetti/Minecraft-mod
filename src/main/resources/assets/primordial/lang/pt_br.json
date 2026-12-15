@@ -66,5 +66,7 @@
   "item.primordial.ochre_powder.hint": "Clique direito: pintura de guerra, +dano e +velocidade por 3 min",
   "effect.primordial.war_paint": "Pintura de Guerra",
   "item.primordial.totem_stone_shard": "Lasca de Pedra-Totem",
-  "item.primordial.totem_stone_shard.hint": "Fragmento do poder dos Gigantes, lascado das pedras entalhadas"
+  "item.primordial.totem_stone_shard.hint": "Fragmento do poder dos Gigantes, lascado das pedras entalhadas",
+  "item.primordial.flint_spear": "Lança de Sílex",
+  "entity.primordial.thrown_spear": "Lança de Sílex"
 }

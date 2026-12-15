@@ -28,6 +28,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.FLINT_AXE.get());
                         output.accept(ModItems.FLINT_PICKAXE.get());
                         output.accept(ModItems.FLINT_SHOVEL.get());
+                        output.accept(ModItems.FLINT_SPEAR.get());
                         output.accept(ModItems.FIRE_STARTER.get());
                         output.accept(ModItems.BOILED_WATER.get());
                         output.accept(ModItems.OCHRE_POWDER.get());

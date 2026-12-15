@@ -6,6 +6,7 @@ import com.alvaro.primordial.item.custom.BroomItem;
 import com.alvaro.primordial.item.custom.FireStarterItem;
 import com.alvaro.primordial.item.custom.HeatTotemStoneItem;
 import com.alvaro.primordial.item.custom.OchrePowderItem;
+import com.alvaro.primordial.item.custom.SpearItem;
 import com.alvaro.primordial.item.custom.TotemShardItem;
 import com.alvaro.primordial.item.custom.MoonTotemStoneItem;
 import com.alvaro.primordial.item.custom.SunTotemStoneItem;
@@ -76,6 +77,9 @@ public class ModItems {
 
     public static final RegistryObject<Item> FLINT_SHOVEL =
             ITEMS.register("flint_shovel", () -> new ShovelItem(ModTiers.FLINT, 1.5F, -3.0F, new Item.Properties()));
+
+    public static final RegistryObject<Item> FLINT_SPEAR =
+            ITEMS.register("flint_spear", () -> new SpearItem(new Item.Properties().durability(80)));
 
     public static final RegistryObject<Item> FIRE_STARTER =
             ITEMS.register("fire_starter", () -> new FireStarterItem(new Item.Properties().durability(16)));

@@ -1,6 +1,7 @@
 package com.alvaro.primordial;
 
 import com.alvaro.primordial.block.ModBlocks;
+import com.alvaro.primordial.entity.ModEntities;
 import com.alvaro.primordial.item.ModCreativeModeTabs;
 import com.alvaro.primordial.item.ModItems;
 import com.alvaro.primordial.network.ModNetwork;
@@ -25,6 +26,7 @@ public class PrimordialMod {
 
         ModItems.register(modEventBus);
         ModBlocks.register(modEventBus);
+        ModEntities.register(modEventBus);
         ModCreativeModeTabs.register(modEventBus);
         ModStructures.register(modEventBus);
         ModEffects.register(modEventBus);
