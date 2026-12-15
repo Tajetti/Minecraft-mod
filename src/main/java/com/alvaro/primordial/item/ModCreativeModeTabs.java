@@ -19,6 +19,16 @@ public class ModCreativeModeTabs {
                     .icon(() -> ModItems.SWORD_INVISIBLE.get().getDefaultInstance())
                     .displayItems((parameters, output) -> {
                         output.accept(ModItems.SWORD_INVISIBLE.get());
+                        output.accept(ModItems.LEAF.get());
+                        output.accept(ModItems.BROOM.get());
+                        output.accept(ModItems.FLINT_SHARD.get());
+                        output.accept(ModItems.PLANT_FIBER.get());
+                        output.accept(ModItems.PLANT_CORD.get());
+                        output.accept(ModItems.FLINT_KNIFE.get());
+                        output.accept(ModItems.FLINT_AXE.get());
+                        output.accept(ModItems.FLINT_PICKAXE.get());
+                        output.accept(ModItems.FLINT_SHOVEL.get());
+                        output.accept(ModItems.FIRE_STARTER.get());
                         output.accept(ModItems.TOTEM_STONE_SUN.get());
                         output.accept(ModItems.TOTEM_STONE_MOON.get());
                         output.accept(ModItems.TOTEM_STONE_HEAT.get());

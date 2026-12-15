@@ -44,5 +44,17 @@
   "block.primordial.skeleton_cross": "Esqueleto na Cruz",
   "block.primordial.fallen_winged_totem": "Totem Alado Caído",
   "block.primordial.loose_bone": "Osso Solto",
-  "block.primordial.winged_totem": "Totem Alado"
+  "block.primordial.winged_totem": "Totem Alado",
+  "item.primordial.leaf": "Folha",
+  "item.primordial.broom": "Vassoura",
+  "item.primordial.broom.hint": "Varra o cascalho para achar sílex",
+  "item.primordial.flint_shard": "Lasca de Sílex",
+  "message.primordial.needs_axe": "Você precisa de um machado para cortar madeira",
+  "item.primordial.plant_fiber": "Fibra Vegetal",
+  "item.primordial.plant_cord": "Cordão de Fibra",
+  "item.primordial.flint_knife": "Faca de Sílex",
+  "item.primordial.flint_axe": "Machado de Sílex",
+  "item.primordial.flint_pickaxe": "Picareta de Sílex",
+  "item.primordial.flint_shovel": "Pá de Sílex",
+  "item.primordial.fire_starter": "Acendedor de Fogo"
 }

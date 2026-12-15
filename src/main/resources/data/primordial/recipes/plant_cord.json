@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "primordial:plant_fiber"
+    },
+    {
+      "item": "primordial:plant_fiber"
+    },
+    {
+      "item": "primordial:plant_fiber"
+    }
+  ],
+  "result": {
+    "item": "primordial:plant_cord"
+  }
+}

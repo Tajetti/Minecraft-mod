@@ -44,5 +44,17 @@
   "block.primordial.skeleton_cross": "Skeleton on a Cross",
   "block.primordial.fallen_winged_totem": "Fallen Winged Totem",
   "block.primordial.loose_bone": "Loose Bone",
-  "block.primordial.winged_totem": "Winged Totem"
+  "block.primordial.winged_totem": "Winged Totem",
+  "item.primordial.leaf": "Leaf",
+  "item.primordial.broom": "Broom",
+  "item.primordial.broom.hint": "Sweep gravel to uncover flint",
+  "item.primordial.flint_shard": "Flint Shard",
+  "message.primordial.needs_axe": "You need an axe to cut wood",
+  "item.primordial.plant_fiber": "Plant Fiber",
+  "item.primordial.plant_cord": "Plant Cord",
+  "item.primordial.flint_knife": "Flint Knife",
+  "item.primordial.flint_axe": "Flint Axe",
+  "item.primordial.flint_pickaxe": "Flint Pickaxe",
+  "item.primordial.flint_shovel": "Flint Shovel",
+  "item.primordial.fire_starter": "Fire Starter"
 }

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "FC",
+    "S "
+  ],
+  "key": {
+    "F": {
+      "item": "primordial:flint_shard"
+    },
+    "C": {
+      "item": "primordial:plant_cord"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "primordial:flint_axe"
+  }
+}

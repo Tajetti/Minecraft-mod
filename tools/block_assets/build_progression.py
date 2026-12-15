@@ -1,0 +1,93 @@
+"""Data for the early-game progression (no tree punching):
+
+  leaves -> leaf + stick -> broom -> sweep gravel -> flint shard
+  flint shard + stick -> flint knife -> cut grass -> plant fiber -> plant cord
+  flint + stick + cord -> flint axe / pickaxe / shovel;  sticks + cord -> fire starter
+
+Writes item models, names (en_us / pt_br) and recipes, and makes a log give 2 planks instead of 4.
+(The vanilla wooden tools are removed in Java, event/RecipeRemovals.java: Forge overrides their
+recipe files, so a data file can't turn them off.)
+
+Run from anywhere: python3 tools/block_assets/build_progression.py
+"""
+import json
+import os
+
+ROOT = os.path.join(os.path.dirname(__file__), "..", "..", "src", "main", "resources")
+ASSETS = os.path.join(ROOT, "assets", "primordial")
+DATA = os.path.join(ROOT, "data")
+
+# item: (model parent, en_us, pt_br)
+ITEMS = {
+    "plant_fiber": ("generated", "Plant Fiber", "Fibra Vegetal"),
+    "plant_cord": ("generated", "Plant Cord", "Cordão de Fibra"),
+    "flint_knife": ("handheld", "Flint Knife", "Faca de Sílex"),
+    "flint_axe": ("handheld", "Flint Axe", "Machado de Sílex"),
+    "flint_pickaxe": ("handheld", "Flint Pickaxe", "Picareta de Sílex"),
+    "flint_shovel": ("handheld", "Flint Shovel", "Pá de Sílex"),
+    "fire_starter": ("generated", "Fire Starter", "Acendedor de Fogo"),
+}
+
+F, S, C = {"item": "primordial:flint_shard"}, {"item": "minecraft:stick"}, {"item": "primordial:plant_cord"}
+RECIPES = {
+    "plant_cord": {"type": "minecraft:crafting_shapeless", "category": "misc",
+                   "ingredients": [{"item": "primordial:plant_fiber"}] * 3,
+                   "result": {"item": "primordial:plant_cord"}},
+    "flint_knife": {"type": "minecraft:crafting_shapeless", "category": "equipment",
+                    "ingredients": [F, S], "result": {"item": "primordial:flint_knife"}},
+    "flint_axe": {"type": "minecraft:crafting_shaped", "category": "equipment",
+                  "pattern": ["FC", "S "], "key": {"F": F, "C": C, "S": S},
+                  "result": {"item": "primordial:flint_axe"}},
+    "flint_pickaxe": {"type": "minecraft:crafting_shaped", "category": "equipment",
+                      "pattern": ["FCF", " S "], "key": {"F": F, "C": C, "S": S},
+                      "result": {"item": "primordial:flint_pickaxe"}},
+    "flint_shovel": {"type": "minecraft:crafting_shaped", "category": "equipment",
+                     "pattern": ["F", "C", "S"], "key": {"F": F, "C": C, "S": S},
+                     "result": {"item": "primordial:flint_shovel"}},
+    "fire_starter": {"type": "minecraft:crafting_shapeless", "category": "equipment",
+                     "ingredients": [S, S, C], "result": {"item": "primordial:fire_starter"}},
+}
+
+# vanilla planks recipe -> log tag
+PLANKS = {
+    "oak_planks": "oak_logs", "spruce_planks": "spruce_logs", "birch_planks": "birch_logs",
+    "jungle_planks": "jungle_logs", "acacia_planks": "acacia_logs", "dark_oak_planks": "dark_oak_logs",
+    "mangrove_planks": "mangrove_logs", "cherry_planks": "cherry_logs",
+    "crimson_planks": "crimson_stems", "warped_planks": "warped_stems",
+}
+PLANKS_PER_LOG = 2
+
+
+def write(path, data):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+
+
+def build():
+    for name, (parent, _, _) in ITEMS.items():
+        write(os.path.join(ASSETS, "models", "item", f"{name}.json"),
+              {"parent": f"minecraft:item/{parent}", "textures": {"layer0": f"primordial:item/{name}"}})
+    for lang, idx in (("en_us", 1), ("pt_br", 2)):
+        path = os.path.join(ASSETS, "lang", f"{lang}.json")
+        with open(path, encoding="utf-8") as f:
+            names = json.load(f)
+        names.update({f"item.primordial.{n}": v[idx] for n, v in ITEMS.items()})
+        write(path, names)
+
+    for name, recipe in RECIPES.items():
+        write(os.path.join(DATA, "primordial", "recipes", f"{name}.json"), recipe)
+
+    for planks, logs in PLANKS.items():
+        write(os.path.join(DATA, "minecraft", "recipes", f"{planks}.json"), {
+            "type": "minecraft:crafting_shapeless", "category": "building", "group": "planks",
+            "ingredients": [{"tag": f"minecraft:{logs}"}],
+            "result": {"item": f"minecraft:{planks}", "count": PLANKS_PER_LOG},
+        })
+    print(f"{len(ITEMS)} items, {len(RECIPES)} recipes, "
+          f"{len(PLANKS)} planks recipes at {PLANKS_PER_LOG} per log")
+
+
+if __name__ == "__main__":
+    build()

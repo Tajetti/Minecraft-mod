@@ -1,4 +1,4 @@
-"""Cuts AI-generated item icons (2x2 sheet on a flat magenta background) into 32x32 item textures
+"""Cuts AI-generated item icons (grid sheet on a flat magenta background) into 32x32 item textures
 with a transparent background. Needs Pillow. Run from the repo root:
     python3 tools/block_assets/slice_items.py tools/block_assets/source/items_01.webp
 """
@@ -10,7 +10,12 @@ from PIL import Image
 SIZE = 32
 OUT = os.path.join(os.path.dirname(__file__), "..", "..", "src", "main", "resources", "assets",
                    "primordial", "textures", "item")
-SHEETS = {"items_01": ["totem_stone_sun", "totem_stone_moon", "totem_stone_heat", "totem_stone_thunder"]}
+# sheet -> (columns, rows, names left to right, top to bottom; None = empty tile)
+SHEETS = {
+    "items_01": (2, 2, ["totem_stone_sun", "totem_stone_moon", "totem_stone_heat", "totem_stone_thunder"]),
+    "items_02": (4, 2, ["flint_knife", "plant_fiber", "plant_cord", "flint_axe",
+                        "flint_pickaxe", "flint_shovel", "fire_starter", None]),
+}
 
 
 def is_background(r, g, b):
@@ -53,15 +58,17 @@ def to_icon(item):
 
 def main(path):
     sheet_id = os.path.splitext(os.path.basename(path))[0]
-    names = SHEETS[sheet_id]
+    cols, rows, names = SHEETS[sheet_id]
     sheet = Image.open(path).convert("RGB")
-    tw, th = sheet.size[0] // 2, sheet.size[1] // 2
+    tw, th = sheet.size[0] // cols, sheet.size[1] // rows
     os.makedirs(OUT, exist_ok=True)
     for i, name in enumerate(names):
-        row, col = divmod(i, 2)
+        if name is None:
+            continue
+        row, col = divmod(i, cols)
         to_icon(cut(sheet.crop((col * tw, row * th, (col + 1) * tw, (row + 1) * th)))) \
             .save(os.path.join(OUT, f"{name}.png"))
-    print(f"wrote {len(names)} item textures to {os.path.normpath(OUT)}")
+    print(f"wrote {len([n for n in names if n])} item textures to {os.path.normpath(OUT)}")
 
 
 if __name__ == "__main__":
