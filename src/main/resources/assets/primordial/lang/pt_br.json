@@ -4,5 +4,19 @@
   "item.primordial.night_amulet": "Amuleto da Noite",
   "item.primordial.day_amulet": "Amuleto do Dia",
   "item.primordial.sword_invisible": "Espada Invisível",
-  "creativetab.primordial": "Primordial"
+  "creativetab.primordial": "Primordial",
+  "block.primordial.cave_stone": "Pedra de Caverna",
+  "block.primordial.cave_painting_mammoth": "Pintura Rupestre: Mamute",
+  "block.primordial.cave_painting_hunter": "Pintura Rupestre: Caçador",
+  "block.primordial.cave_painting_sun": "Pintura Rupestre: Sol",
+  "block.primordial.cave_painting_moon": "Pintura Rupestre: Lua",
+  "block.primordial.cave_painting_skaal": "Pintura Rupestre: O Sem-Rosto",
+  "block.primordial.carved_stone": "Pedra Entalhada",
+  "block.primordial.carved_stone_sun": "Pedra Entalhada de Ohr",
+  "block.primordial.carved_stone_moon": "Pedra Entalhada de Mahra",
+  "block.primordial.carved_stone_fire": "Pedra Entalhada de Brakka",
+  "block.primordial.carved_stone_thunder": "Pedra Entalhada de Grondu",
+  "block.primordial.thatch": "Palha",
+  "block.primordial.thatch_stairs": "Escada de Palha",
+  "block.primordial.thatch_slab": "Laje de Palha"
 }

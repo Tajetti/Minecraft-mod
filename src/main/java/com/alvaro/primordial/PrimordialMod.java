@@ -1,5 +1,6 @@
 package com.alvaro.primordial;
 
+import com.alvaro.primordial.block.ModBlocks;
 import com.alvaro.primordial.item.ModCreativeModeTabs;
 import com.alvaro.primordial.item.ModItems;
 import com.alvaro.primordial.worldgen.ModStructures;
@@ -21,6 +22,7 @@ public class PrimordialMod {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 
         ModItems.register(modEventBus);
+        ModBlocks.register(modEventBus);
         ModCreativeModeTabs.register(modEventBus);
         ModStructures.register(modEventBus);
 

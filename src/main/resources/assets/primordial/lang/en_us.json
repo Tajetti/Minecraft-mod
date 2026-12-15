@@ -4,5 +4,19 @@
   "item.primordial.night_amulet": "Night Amulet",
   "item.primordial.day_amulet": "Day Amulet",
   "item.primordial.sword_invisible": "Invisible Sword",
-  "creativetab.primordial": "Primordial"
+  "creativetab.primordial": "Primordial",
+  "block.primordial.cave_stone": "Cave Stone",
+  "block.primordial.cave_painting_mammoth": "Cave Painting: Mammoth",
+  "block.primordial.cave_painting_hunter": "Cave Painting: Hunter",
+  "block.primordial.cave_painting_sun": "Cave Painting: Sun",
+  "block.primordial.cave_painting_moon": "Cave Painting: Moon",
+  "block.primordial.cave_painting_skaal": "Cave Painting: The Faceless",
+  "block.primordial.carved_stone": "Carved Stone",
+  "block.primordial.carved_stone_sun": "Carved Stone of Ohr",
+  "block.primordial.carved_stone_moon": "Carved Stone of Mahra",
+  "block.primordial.carved_stone_fire": "Carved Stone of Brakka",
+  "block.primordial.carved_stone_thunder": "Carved Stone of Grondu",
+  "block.primordial.thatch": "Thatch",
+  "block.primordial.thatch_stairs": "Thatch Stairs",
+  "block.primordial.thatch_slab": "Thatch Slab"
 }

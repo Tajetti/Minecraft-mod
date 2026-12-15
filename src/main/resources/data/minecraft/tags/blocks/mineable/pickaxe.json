@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "primordial:cave_stone",
+    "primordial:cave_painting_mammoth",
+    "primordial:cave_painting_hunter",
+    "primordial:cave_painting_sun",
+    "primordial:cave_painting_moon",
+    "primordial:cave_painting_skaal",
+    "primordial:carved_stone",
+    "primordial:carved_stone_sun",
+    "primordial:carved_stone_moon",
+    "primordial:carved_stone_fire",
+    "primordial:carved_stone_thunder"
+  ]
+}

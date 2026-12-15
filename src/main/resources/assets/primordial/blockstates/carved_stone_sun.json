@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "primordial:block/carved_stone_sun"
+    },
+    "facing=east": {
+      "model": "primordial:block/carved_stone_sun",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=south": {
+      "model": "primordial:block/carved_stone_sun",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=west": {
+      "model": "primordial:block/carved_stone_sun",
+      "y": 270,
+      "uvlock": true
+    }
+  }
+}

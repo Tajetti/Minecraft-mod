@@ -1,6 +1,7 @@
 package com.alvaro.primordial.item;
 
 import com.alvaro.primordial.PrimordialMod;
+import com.alvaro.primordial.block.ModBlocks;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -22,6 +23,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.SUMMER_AMULET.get());
                         output.accept(ModItems.NIGHT_AMULET.get());
                         output.accept(ModItems.DAY_AMULET.get());
+                        ModBlocks.ALL.forEach(block -> output.accept(block.get()));
                     })
                     .build());
 
