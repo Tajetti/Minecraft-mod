@@ -135,9 +135,10 @@ def add_bone_pile(s, rng):
                     s.add(x, y, z, b, {"axis": "y"} if b == "minecraft:bone_block" else None)
     s.add(0, 4, -1, "minecraft:skeleton_skull", {"rotation": "8"})
     s.add(-2, 2, 0, "minecraft:skeleton_skull", {"rotation": "10"})
-    # fallen winged totem: a pole lying along x and the winged storm-bird head at its end
-    s.add(0, 1, 3, P + "totem_pole", {"axis": "x"})
-    s.add(1, 1, 3, P + "fallen_winged_totem", {"facing": "north"})
+    # standing winged totem in front of the mound: two poles and the winged storm-bird head on top
+    s.add(1, 1, 3, P + "totem_pole", {"axis": "y"})
+    s.add(1, 2, 3, P + "totem_pole", {"axis": "y"})
+    s.add(1, 3, 3, P + "winged_totem", {"facing": "south"})
     # a skeleton tied to a cross behind the mound, raised on a dark oak log (3 blocks tall in all)
     s.add(-4, 1, -4, "minecraft:dark_oak_log", {"axis": "y"})
     s.add(-4, 2, -4, P + "skeleton_cross", {"facing": "south"})

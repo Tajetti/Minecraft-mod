@@ -70,6 +70,7 @@ BLOCKS = {
     "spear_rack": ("rack", {"model": "spear_rack"}, "Spear Rack", "Suporte de Lanças"),
     "skeleton_cross": ("rack", {"model": "skeleton_cross"}, "Skeleton on a Cross", "Esqueleto na Cruz"),
     "fallen_winged_totem": ("rack", {"model": "fallen_winged_totem"}, "Fallen Winged Totem", "Totem Alado Caído"),
+    "winged_totem": ("rack", {"model": "winged_totem"}, "Winged Totem", "Totem Alado"),
     "loose_bone": ("rack", {"model": "loose_bone"}, "Loose Bone", "Osso Solto"),
 }
 
@@ -186,6 +187,28 @@ def fallen_winged_totem():
             "elements": els}
 
 
+def winged_totem():
+    """Standing carved totem head (Grondu's storm-bird face on the front, facing north) with wooden
+    wings spread to both sides, stepping down like feathers. Sits on top of totem poles."""
+    els = [
+        with_face(with_face(with_face(box([0, 0, 0], [16, 16, 16], "#side"), "north", "#face"),
+                            "up", "#end"), "down", "#end"),
+        box([-5, 8, 6], [0, 15, 10], "#wing"),
+        box([-9, 8, 6.5], [-5, 13, 9.5], "#wing"),
+        box([-12, 8, 7], [-9, 11, 9], "#wing"),
+        box([16, 8, 6], [21, 15, 10], "#wing"),
+        box([21, 8, 6.5], [25, 13, 9.5], "#wing"),
+        box([25, 8, 7], [28, 11, 9], "#wing"),
+    ]
+    return {
+        "textures": {"particle": "primordial:block/totem_side", "side": "primordial:block/totem_side",
+                     "face": "primordial:block/totem_thunder", "end": STRIPPED_SPRUCE_TOP,
+                     "wing": "minecraft:block/spruce_planks"},
+        "display": {"gui": {"rotation": [30, 225, 0], "translation": [0, 0, 0], "scale": [0.4, 0.4, 0.4]}},
+        "elements": els,
+    }
+
+
 def loose_bone():
     """A single bone lying on the ground, at an angle."""
     els = [
@@ -231,12 +254,13 @@ RACK_MODELS = {
     },
     "skeleton_cross": skeleton_cross(),
     "fallen_winged_totem": fallen_winged_totem(),
+    "winged_totem": winged_totem(),
     "loose_bone": loose_bone(),
 }
 
 
 # which tool breaks each block fastest (and is needed for stone to drop)
-AXE = [n for n in BLOCKS if n.startswith("totem") or n.endswith("_rack") or n in ("skeleton_cross", "fallen_winged_totem")]
+AXE = [n for n in BLOCKS if n.startswith("totem") or n.endswith("_rack") or n in ("skeleton_cross", "fallen_winged_totem", "winged_totem")]
 HOE = [n for n in BLOCKS if n.startswith("thatch")]
 NO_TOOL = ["fur_rug", "loose_bone"]
 PICKAXE = [n for n in BLOCKS if n not in AXE + HOE + NO_TOOL]

@@ -100,6 +100,8 @@ public class ModBlocks {
             () -> new DecorBlock(wood(), 2, 0, 2, 14, 16, 14));
     public static final RegistryObject<Block> FALLEN_WINGED_TOTEM = register("fallen_winged_totem",
             () -> new DecorBlock(wood(), 0, 0, 2, 16, 12, 14));
+    public static final RegistryObject<Block> WINGED_TOTEM = register("winged_totem",
+            () -> new DecorBlock(wood(), 0, 0, 0, 16, 16, 16));
     public static final RegistryObject<Block> LOOSE_BONE = register("loose_bone",
             () -> new DecorBlock(BlockBehaviour.Properties.copy(Blocks.BONE_BLOCK).noCollission().instabreak(),
                     1, 0, 1, 15, 2, 15));
