@@ -1,0 +1,8 @@
+{
+  "type": "primordial:dry_land",
+  "biomes": "#primordial:has_structure/ruin_hunter_camp",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin",
+  "start_pool": "primordial:ruin_hunter_camp/start"
+}

@@ -1,0 +1,8 @@
+{
+  "type": "primordial:dry_land",
+  "biomes": "#primordial:has_structure/ruin_bone_pile",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin",
+  "start_pool": "primordial:ruin_bone_pile/start"
+}

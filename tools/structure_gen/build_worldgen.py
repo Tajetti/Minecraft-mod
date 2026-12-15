@@ -1,6 +1,6 @@
-"""Generates the worldgen data that makes the villages spawn naturally in the world.
+"""Generates the worldgen data that makes the villages and the ruins spawn naturally in the world.
 
-For each village it writes, under src/main/resources/data/primordial/:
+For each village / ruin it writes, under src/main/resources/data/primordial/:
   - tags/worldgen/biome/has_structure/<village>.json   biomes where it can appear
   - worldgen/template_pool/<village>/start.json        the single .nbt piece
   - worldgen/structure/<village>.json                   the structure (jigsaw, flattens the terrain)
@@ -45,6 +45,39 @@ VILLAGES = {
     },
 }
 
+# the small ruins are much more common: each kind is attempted every RUIN_SPACING chunks (~320 blocks)
+# in its biomes, and different kinds overlap in many biomes
+RUIN_SPACING = 20
+RUIN_SEPARATION = 8
+
+RUINS = {
+    "ruin_menhir_circle": {
+        "salt": 74125611,
+        "biomes": ["minecraft:plains", "minecraft:sunflower_plains", "minecraft:meadow", "minecraft:savanna",
+                   "minecraft:taiga"],
+    },
+    "ruin_bone_pile": {
+        "salt": 74125612,
+        "biomes": ["minecraft:desert", "minecraft:badlands", "minecraft:wooded_badlands", "minecraft:savanna"],
+    },
+    "ruin_abandoned_campfire": {
+        "salt": 74125613,
+        "biomes": ["minecraft:plains", "minecraft:forest", "minecraft:birch_forest", "minecraft:flower_forest",
+                   "minecraft:taiga", "minecraft:snowy_taiga", "minecraft:snowy_plains", "minecraft:savanna",
+                   "minecraft:meadow", "minecraft:sparse_jungle"],
+    },
+    "ruin_hunter_camp": {
+        "salt": 74125614,
+        "biomes": ["minecraft:forest", "minecraft:birch_forest", "minecraft:dark_forest", "minecraft:taiga",
+                   "minecraft:old_growth_spruce_taiga", "minecraft:old_growth_pine_taiga", "minecraft:savanna"],
+    },
+    "ruin_cave_painting": {
+        "salt": 74125615,
+        "biomes": ["minecraft:windswept_hills", "minecraft:windswept_gravelly_hills", "minecraft:windswept_forest",
+                   "minecraft:meadow", "minecraft:stony_peaks"],
+    },
+}
+
 
 def write(rel_path, data):
     path = os.path.join(DATA, rel_path)
@@ -56,7 +89,9 @@ def write(rel_path, data):
 
 
 def build():
-    for name, cfg in VILLAGES.items():
+    structures = [(n, c, SPACING, SEPARATION) for n, c in VILLAGES.items()]
+    structures += [(n, c, RUIN_SPACING, RUIN_SEPARATION) for n, c in RUINS.items()]
+    for name, cfg, spacing, separation in structures:
         write(f"tags/worldgen/biome/has_structure/{name}.json", {
             "replace": False,
             "values": cfg["biomes"],
@@ -88,8 +123,8 @@ def build():
             "structures": [{"structure": f"primordial:{name}", "weight": 1}],
             "placement": {
                 "type": "minecraft:random_spread",
-                "spacing": SPACING,
-                "separation": SEPARATION,
+                "spacing": spacing,
+                "separation": separation,
                 "salt": cfg["salt"],
                 "exclusion_zone": {"other_set": "minecraft:villages", "chunk_count": VANILLA_VILLAGE_DISTANCE},
             },
