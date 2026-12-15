@@ -138,8 +138,9 @@ def add_bone_pile(s, rng):
     # fallen winged totem: a pole lying along x and the winged storm-bird head at its end
     s.add(0, 1, 3, P + "totem_pole", {"axis": "x"})
     s.add(1, 1, 3, P + "fallen_winged_totem", {"facing": "north"})
-    # a skeleton tied to a cross behind the mound
-    s.add(-4, 1, -4, P + "skeleton_cross", {"facing": "south"})
+    # a skeleton tied to a cross behind the mound, raised on a dark oak log (3 blocks tall in all)
+    s.add(-4, 1, -4, "minecraft:dark_oak_log", {"axis": "y"})
+    s.add(-4, 2, -4, P + "skeleton_cross", {"facing": "south"})
     scatter_bones(s, [(-1, 5), (3, 1), (-4, 1), (3, -4), (4, 4), (-2, 3)])
     for x, z in ((-1, 5), (3, 5), (-4, 2)):
         s.add(x, 0, z, "minecraft:gravel")

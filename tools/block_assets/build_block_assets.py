@@ -125,40 +125,47 @@ def rotated_x(element, angle, origin):
     return element
 
 
+def rotated_z(element, angle, origin):
+    element["rotation"] = {"origin": list(origin), "axis": "z", "angle": angle}
+    return element
+
+
+DARK_OAK = "minecraft:block/dark_oak_log"
+DARK_OAK_TOP = "minecraft:block/dark_oak_log_top"
+
+
 def skeleton_cross():
-    """Crucified skeleton on a Latin cross of spruce (2 blocks tall), facing north: arms stretched
-    along the crossbar and tied at the wrists, body hanging straight, head dropped forward, legs
-    together with the feet on a small wooden ledge."""
+    """A Minecraft-style skeleton tied to a thick dark oak cross (2 blocks tall, crossbar wider than a
+    block), facing north: arms raised in a V and tied to the crossbar, ankles tied to the post."""
     els = [
-        box([7, 0, 7], [9, 32, 9], "#post"),
-        box([0, 24, 7], [16, 26, 9], "#bar"),
-        box([6, 3, 5], [10, 4, 7], "#bar"),                                       # foot ledge
-        # head, dropped forward
-        rotated_x(with_face(box([6.5, 26, 4.5], [9.5, 29.5, 7], "#bone"), "north", "#skull"), -22.5, [8, 26, 7]),
-        box([7.5, 25, 6], [8.5, 26, 7], "#bone"),                                 # neck
-        # arms stretched along the bar, hands at its ends
-        box([1.5, 24.5, 6], [7, 25.5, 7], "#bone"),
-        box([9, 24.5, 6], [14.5, 25.5, 7], "#bone"),
-        box([0.5, 24, 6], [1.5, 26, 7], "#bone"),
-        box([14.5, 24, 6], [15.5, 26, 7], "#bone"),
-        box([2, 23.5, 5.6], [3.5, 26.5, 6], "#rope"),                             # wrists tied
-        box([12.5, 23.5, 5.6], [14, 26.5, 6], "#rope"),
-        # torso hanging straight
-        box([7.5, 14, 6], [8.5, 25, 7], "#bone"),                                 # spine
-        box([5.5, 23, 5.5], [10.5, 24, 7], "#bone"),                              # collarbones
-        box([5.5, 21, 5.5], [10.5, 22, 7], "#bone"),                              # ribs
-        box([6, 19, 5.5], [10, 20, 7], "#bone"),
-        box([6.5, 17, 5.5], [9.5, 18, 7], "#bone"),
-        box([6, 13, 5.5], [10, 14.5, 7], "#bone"),                                # pelvis
-        # legs together down to the ledge
-        box([7, 4, 6], [7.8, 13, 7], "#bone"),
-        box([8.2, 4, 6], [9, 13, 7], "#bone"),
-        box([6.8, 4, 5], [9.2, 5, 6], "#bone"),                                   # feet
-        box([7.4, 4, 4.8], [8.6, 6, 5.2], "#rope"),                               # ankles tied
+        with_face(box([2, 0, 2], [14, 32, 14], "#log"), "up", "#log_top"),                 # post
+        with_face(with_face(box([-12, 18, 3], [28, 25, 13], "#log"), "east", "#log_top"),
+                  "west", "#log_top"),                                                     # crossbar
+        with_face(box([4, 18, -4], [12, 26, 2], "#bone"), "north", "#skull"),              # head at the bar
+        with_face(box([4, 8, -2], [12, 18, 1.5], "#bone"), "north", "#ribs"),              # ribcage
+        box([4.5, 6.5, -1.5], [11.5, 8, 1], "#bone"),                                      # pelvis
+        rotated_z(box([2, 16, -1.5], [4, 27, 0.5], "#bone"), 45, [3, 16, -0.5]),           # arms in a V
+        rotated_z(box([12, 16, -1.5], [14, 27, 0.5], "#bone"), -45, [13, 16, -0.5]),
+        box([-7, 22.5, -2.5], [-3.5, 25, 1], "#rope"),                                     # wrists tied
+        box([19.5, 22.5, -2.5], [23, 25, 1], "#rope"),
+        box([5, 0, -1.5], [7, 6.5, 0.5], "#bone"),                                         # legs
+        box([9, 0, -1.5], [11, 6.5, 0.5], "#bone"),
+        box([4.5, 1.5, -2.5], [11.5, 3.5, 1.5], "#rope"),                                  # ankles tied
     ]
-    return {"textures": {"particle": SPRUCE_LOG, "post": SPRUCE_LOG, "bar": STRIPPED_SPRUCE, "bone": BONE,
-                         "skull": "primordial:block/skull_face", "rope": "minecraft:block/brown_wool"},
-            "elements": els}
+    return {
+        "textures": {"particle": DARK_OAK, "log": DARK_OAK, "log_top": DARK_OAK_TOP,
+                     "bone": "primordial:block/skeleton_bone", "skull": "primordial:block/skull_face",
+                     "ribs": "primordial:block/skeleton_ribs", "rope": "minecraft:block/brown_wool"},
+        "display": {
+            "gui": {"rotation": [30, 225, 0], "translation": [0, -3, 0], "scale": [0.3, 0.3, 0.3]},
+            "ground": {"rotation": [0, 0, 0], "translation": [0, 2, 0], "scale": [0.18, 0.18, 0.18]},
+            "fixed": {"rotation": [0, 0, 0], "translation": [0, -2, 0], "scale": [0.3, 0.3, 0.3]},
+            "thirdperson_righthand": {"rotation": [75, 45, 0], "translation": [0, 2.5, 0], "scale": [0.2, 0.2, 0.2]},
+            "firstperson_righthand": {"rotation": [0, 45, 0], "translation": [0, 0, 0], "scale": [0.2, 0.2, 0.2]},
+            "firstperson_lefthand": {"rotation": [0, 225, 0], "translation": [0, 0, 0], "scale": [0.2, 0.2, 0.2]},
+        },
+        "elements": els,
+    }
 
 
 def fallen_winged_totem():

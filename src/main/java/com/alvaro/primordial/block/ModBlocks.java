@@ -97,7 +97,7 @@ public class ModBlocks {
 
     // remains: a skeleton tied to a wooden cross (two blocks tall), a fallen winged totem and loose bones
     public static final RegistryObject<Block> SKELETON_CROSS = register("skeleton_cross",
-            () -> new DecorBlock(wood(), 5, 0, 5, 11, 16, 11));
+            () -> new DecorBlock(wood(), 2, 0, 2, 14, 16, 14));
     public static final RegistryObject<Block> FALLEN_WINGED_TOTEM = register("fallen_winged_totem",
             () -> new DecorBlock(wood(), 0, 0, 2, 16, 12, 14));
     public static final RegistryObject<Block> LOOSE_BONE = register("loose_bone",

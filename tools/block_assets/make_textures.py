@@ -3,7 +3,9 @@
 
   spear_tip.png      knapped flint point: dark blue-gray facets with light chipped edges
   drying_hide.png    the fur rug cut into an animal pelt shape (body + 4 legs), transparent around it
-  skull_face.png     front of a weathered skull: eye sockets, nose hole and teeth
+  skull_face.png     front of the skull, Minecraft-skeleton style (square eyes, wide mouth)
+  skeleton_bone.png  plain light-gray bone for the skull sides and the limbs
+  skeleton_ribs.png  front of the ribcage
 """
 import math
 import os
@@ -48,33 +50,63 @@ def drying_hide():
     rug.save(os.path.join(OUT, "drying_hide.png"))
 
 
-def skull_face():
-    size = 16
-    bone, shade, dark, crack = (226, 216, 190), (196, 184, 156), (46, 38, 32), (168, 156, 130)
-    img = Image.new("RGB", (size, size), bone)
+# vanilla-skeleton-like grays
+SK_LIGHT, SK_MID, SK_SHADE, SK_DARK = (206, 206, 206), (184, 184, 184), (150, 150, 150), (40, 40, 40)
+
+
+def _noise_fill(img, rng, colors, weights):
     px = img.load()
-    for y in range(size):
-        for x in range(size):
-            if x in (0, 15) or y in (0, 15) or (y >= 11 and x in (1, 14)):
-                px[x, y] = shade
-    for ex in (3, 10):  # eye sockets, darker in the middle
-        for y in range(4, 8):
+    for y in range(img.size[1]):
+        for x in range(img.size[0]):
+            px[x, y] = rng.choices(colors, weights)[0]
+
+
+def skull_face():
+    """Front of the skull, in the style of the Minecraft skeleton: square eyes, nose, wide mouth."""
+    rng = random.Random(3)
+    img = Image.new("RGB", (16, 16))
+    _noise_fill(img, rng, [SK_LIGHT, SK_MID], [3, 1])
+    px = img.load()
+    for x in range(16):
+        px[x, 15] = SK_SHADE
+    for ex in (3, 10):                          # eyes: 3 x 2 black squares
+        for y in (7, 8):
             for x in range(ex, ex + 3):
-                px[x, y] = dark
-        px[ex, 4] = shade
-        px[ex + 2, 4] = shade
-    for x, y in ((7, 9), (8, 9), (7, 10), (8, 10)):  # nose
-        px[x, y] = dark
-    for x in range(4, 12):  # teeth
-        px[x, 12] = dark if x % 2 else bone
-        px[x, 13] = shade
-    for x, y in ((12, 1), (12, 2), (13, 3), (2, 9), (3, 10)):  # cracks
-        px[x, y] = crack
+                px[x, y] = SK_DARK
+    for x, y in ((7, 10), (8, 10)):             # nose
+        px[x, y] = SK_SHADE
+    for x in range(4, 12):                      # mouth: dark row with teeth gaps
+        px[x, 12] = SK_DARK
+        px[x, 13] = SK_DARK if x in (4, 11) else (SK_LIGHT if x % 2 else SK_DARK)
     img.save(os.path.join(OUT, "skull_face.png"))
+
+
+def skeleton_bone():
+    """Plain bone surface for the skull sides and the limbs."""
+    rng = random.Random(4)
+    img = Image.new("RGB", (16, 16))
+    _noise_fill(img, rng, [SK_LIGHT, SK_MID, SK_SHADE], [5, 3, 1])
+    img.save(os.path.join(OUT, "skeleton_bone.png"))
+
+
+def skeleton_ribs():
+    """Front of the ribcage: horizontal ribs and the spine over a dark gap."""
+    img = Image.new("RGB", (16, 16), SK_DARK)
+    px = img.load()
+    for y in range(16):
+        for x in range(16):
+            rib = y % 4 in (0, 1)
+            spine = x in (7, 8)
+            edge = x in (0, 15)
+            if rib or spine or edge:
+                px[x, y] = SK_LIGHT if (rib and y % 4 == 0) or spine else SK_MID
+    img.save(os.path.join(OUT, "skeleton_ribs.png"))
 
 
 if __name__ == "__main__":
     spear_tip()
     drying_hide()
     skull_face()
-    print("wrote spear_tip.png, drying_hide.png and skull_face.png")
+    skeleton_bone()
+    skeleton_ribs()
+    print("wrote spear_tip, drying_hide, skull_face, skeleton_bone and skeleton_ribs")
