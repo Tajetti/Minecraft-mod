@@ -17,7 +17,8 @@ from structure_builder import StructureBuilder
 
 OFF = {"north": (0, -1), "south": (0, 1), "east": (1, 0), "west": (-1, 0)}
 # pieces that are allowed to touch other pieces' cells on purpose
-SHARED_OK = {"add_paths", "connect_fences", "fill_sand", "fill_ground", "fill_snow", "fill_grass"}
+SHARED_OK = {"add_paths", "connect_fences", "fill_sand", "fill_ground", "fill_snow", "fill_grass",
+             "fill_red_sand", "add_dirt_patches"}
 
 
 def run(module_name):

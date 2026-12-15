@@ -69,6 +69,10 @@ const COLORS = {
   yellow_glazed_terracotta: "#e8c040", black_glazed_terracotta: "#2a2a2a", target: "#e8d8c8",
   furnace: "#6a6a6a", brick_slab: "#96503f", tall_grass: "#5d8f3a", brown_terracotta: "#4d3323",
   red_terracotta: "#8f3d2e", black_carpet: "#222222", orange_bed: "#e07b1a", mud: "#3d3530",
+  red_sand: "#be6621", white_terracotta: "#d1b2a1", dark_oak_slab: "#422b15", stripped_dark_oak_log: "#60462b",
+  birch_fence: "#e8e2c8", brick_wall: "#96503f", skeleton_wall_skull: "#e0e0d8", andesite: "#8a8a8a",
+  stone_slab: "#9e9e9e", white_wool: "#ececec", light_gray_wool: "#9d9d97", granite_stairs: "#95675a",
+  granite_slab: "#95675a", blast_furnace: "#555555", mud_brick_slab: "#8f6e55",
 };
 Object.assign(COLORS, __TINTS__);
 const GROUND = "__GROUND__";
@@ -82,6 +86,7 @@ const SMALL = {  // [width, height] as a fraction of a block, centered horizonta
   snow: [1, 0.125], soul_campfire: [1, 0.45], soul_lantern: [0.4, 0.5], spruce_fence_gate: [0.3, 0.9],
   anvil: [0.8, 1], grindstone: [0.6, 0.8],
   tall_grass: [0.8, 1], black_carpet: [1, 0.08], orange_bed: [1, 0.56],
+  birch_fence: [0.3, 1], brick_wall: [0.6, 1], skeleton_wall_skull: [0.5, 0.5],
   brown_carpet: [1, 0.08], red_carpet: [1, 0.08],
   skeleton_skull: [0.5, 0.5], lantern: [0.4, 0.5], torch: [0.15, 0.6],
   campfire: [1, 0.45], brown_bed: [1, 0.56], red_bed: [1, 0.56],
