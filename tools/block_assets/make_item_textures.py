@@ -67,6 +67,37 @@ ICONS = {
 }
 
 
+DROP = [
+    "....o....",
+    "...oBo...",
+    "...oBo...",
+    "..oBBLo..",
+    ".oBBBLLo.",
+    ".oBBBBLo.",
+    ".oBBBBBo.",
+    "..oBBBo..",
+    "...ooo...",
+]
+WATER = {"o": (22, 32, 64), "B": (52, 112, 214), "L": (150, 196, 255)}
+EMPTY = (44, 44, 54)
+
+
+def thirst_icons():
+    """HUD water drops (like the food bar shanks): full, half (left half full), empty; 27 x 9."""
+    img = Image.new("RGBA", (27, 9), (0, 0, 0, 0))
+    for icon in range(3):
+        for y, row in enumerate(DROP):
+            for x, ch in enumerate(row):
+                if ch == ".":
+                    continue
+                filled = icon == 0 or (icon == 1 and x <= 4)
+                color = WATER[ch] if ch == "o" or filled else EMPTY
+                img.putpixel((icon * 9 + x, y), color + (255,))
+    path = os.path.join(OUT, "..", "gui", "thirst.png")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    img.save(path)
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     for name, (palette, rows) in ICONS.items():
@@ -77,7 +108,8 @@ def main():
                 if ch != ".":
                     img.putpixel((x, y), palette[ch] + (255,))
         img.save(os.path.join(OUT, f"{name}.png"))
-    print("wrote", ", ".join(ICONS))
+    thirst_icons()
+    print("wrote", ", ".join(ICONS), "and gui/thirst.png")
 
 
 if __name__ == "__main__":
