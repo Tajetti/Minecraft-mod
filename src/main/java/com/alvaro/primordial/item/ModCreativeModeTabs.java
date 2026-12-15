@@ -19,10 +19,10 @@ public class ModCreativeModeTabs {
                     .icon(() -> ModItems.SWORD_INVISIBLE.get().getDefaultInstance())
                     .displayItems((parameters, output) -> {
                         output.accept(ModItems.SWORD_INVISIBLE.get());
-                        output.accept(ModItems.STORM_AMULET.get());
-                        output.accept(ModItems.SUMMER_AMULET.get());
-                        output.accept(ModItems.NIGHT_AMULET.get());
-                        output.accept(ModItems.DAY_AMULET.get());
+                        output.accept(ModItems.TOTEM_STONE_SUN.get());
+                        output.accept(ModItems.TOTEM_STONE_MOON.get());
+                        output.accept(ModItems.TOTEM_STONE_HEAT.get());
+                        output.accept(ModItems.TOTEM_STONE_THUNDER.get());
                         ModBlocks.ALL.forEach(block -> output.accept(block.get()));
                     })
                     .build());

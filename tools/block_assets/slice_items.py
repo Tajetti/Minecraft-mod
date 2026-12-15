@@ -1,0 +1,68 @@
+"""Cuts AI-generated item icons (2x2 sheet on a flat magenta background) into 32x32 item textures
+with a transparent background. Needs Pillow. Run from the repo root:
+    python3 tools/block_assets/slice_items.py tools/block_assets/source/items_01.webp
+"""
+import os
+import sys
+
+from PIL import Image
+
+SIZE = 32
+OUT = os.path.join(os.path.dirname(__file__), "..", "..", "src", "main", "resources", "assets",
+                   "primordial", "textures", "item")
+SHEETS = {"items_01": ["totem_stone_sun", "totem_stone_moon", "totem_stone_heat", "totem_stone_thunder"]}
+
+
+def is_background(r, g, b):
+    # pure magenta and the pinkish anti-aliased fringe around the item
+    return r > 120 and b > 120 and r - g > 60 and b - g > 60
+
+
+def cut(tile):
+    t = tile.convert("RGBA")
+    px = t.load()
+    for y in range(t.size[1]):
+        for x in range(t.size[0]):
+            r, g, b, _ = px[x, y]
+            if is_background(r, g, b):
+                px[x, y] = (0, 0, 0, 0)
+    return t.crop(t.getbbox())
+
+
+def to_icon(item):
+    inner = SIZE - 2
+    w, h = item.size
+    k = inner / max(w, h)
+    small = item.resize((max(1, round(w * k)), max(1, round(h * k))), Image.BOX)
+    px = small.load()
+    for y in range(small.size[1]):
+        for x in range(small.size[0]):
+            r, g, b, a = px[x, y]
+            px[x, y] = (r, g, b, 255) if a >= 140 and not is_background(r, g, b) else (0, 0, 0, 0)
+    canvas = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
+    canvas.alpha_composite(small, ((SIZE - small.size[0]) // 2, (SIZE - small.size[1]) // 2))
+    rgb = canvas.convert("RGB").quantize(colors=24, method=Image.Quantize.MEDIANCUT,
+                                         dither=Image.Dither.NONE).convert("RGB")
+    out = Image.new("RGBA", (SIZE, SIZE))
+    op, cp, ap = out.load(), rgb.load(), canvas.load()
+    for y in range(SIZE):
+        for x in range(SIZE):
+            op[x, y] = cp[x, y] + (ap[x, y][3],)
+    return out
+
+
+def main(path):
+    sheet_id = os.path.splitext(os.path.basename(path))[0]
+    names = SHEETS[sheet_id]
+    sheet = Image.open(path).convert("RGB")
+    tw, th = sheet.size[0] // 2, sheet.size[1] // 2
+    os.makedirs(OUT, exist_ok=True)
+    for i, name in enumerate(names):
+        row, col = divmod(i, 2)
+        to_icon(cut(sheet.crop((col * tw, row * th, (col + 1) * tw, (row + 1) * th)))) \
+            .save(os.path.join(OUT, f"{name}.png"))
+    print(f"wrote {len(names)} item textures to {os.path.normpath(OUT)}")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])

@@ -8,11 +8,11 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-public class NightAmuletItem extends Item {
+public class SunTotemStoneItem extends TotemStoneItem {
 
-    public static final int cooldown = 200;
+    public static final int coolDown = 200;
 
-    public NightAmuletItem(Properties properties) {
+    public SunTotemStoneItem(Properties properties) {
         super(properties);
     }
 
@@ -33,9 +33,9 @@ public class NightAmuletItem extends Item {
 
         ServerLevel serverLevel = (ServerLevel) level;
 
-        serverLevel.setDayTime(13000);
+        serverLevel.setDayTime(1000);
 
-        player.getCooldowns().addCooldown(item, cooldown);
+        player.getCooldowns().addCooldown(item, coolDown);
 
         return InteractionResultHolder.success(stack);
     }

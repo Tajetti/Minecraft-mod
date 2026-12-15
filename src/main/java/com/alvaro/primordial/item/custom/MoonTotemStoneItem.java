@@ -5,20 +5,20 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 
+public class MoonTotemStoneItem extends TotemStoneItem {
 
-public class StormAmuletItem extends Item{
-    private static final int COOLDOWN_TICKS = 200;
+    public static final int cooldown = 200;
 
-    public StormAmuletItem(Properties properties) {
+    public MoonTotemStoneItem(Properties properties) {
         super(properties);
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand)
+    {
         ItemStack stack = player.getItemInHand(hand);
 
         if(level.isClientSide) {
@@ -33,9 +33,9 @@ public class StormAmuletItem extends Item{
 
         ServerLevel serverLevel = (ServerLevel) level;
 
-        serverLevel.setWeatherParameters(0, 6000, true, true);
+        serverLevel.setDayTime(13000);
 
-        player.getCooldowns().addCooldown(item, COOLDOWN_TICKS);
+        player.getCooldowns().addCooldown(item, cooldown);
 
         return InteractionResultHolder.success(stack);
     }

@@ -5,20 +5,20 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.item.ItemStack;
 
-public class DayAmuletItem extends Item {
 
-    public static final int coolDown = 200;
+public class ThunderTotemStoneItem extends TotemStoneItem {
+    private static final int COOLDOWN_TICKS = 200;
 
-    public DayAmuletItem(Properties properties) {
+    public ThunderTotemStoneItem(Properties properties) {
         super(properties);
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand)
-    {
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+
         ItemStack stack = player.getItemInHand(hand);
 
         if(level.isClientSide) {
@@ -33,9 +33,9 @@ public class DayAmuletItem extends Item {
 
         ServerLevel serverLevel = (ServerLevel) level;
 
-        serverLevel.setDayTime(1000);
+        serverLevel.setWeatherParameters(0, 6000, true, true);
 
-        player.getCooldowns().addCooldown(item, coolDown);
+        player.getCooldowns().addCooldown(item, COOLDOWN_TICKS);
 
         return InteractionResultHolder.success(stack);
     }

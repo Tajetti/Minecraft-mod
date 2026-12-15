@@ -17,12 +17,12 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
-public class SummerAmuletItem extends Item {
+public class HeatTotemStoneItem extends TotemStoneItem {
     public static final int COOLDOWN_TICKS = 60;
     private static final int RADIUS = 10;
     private static final int IGNITE_SECONDS = 4;
 
-    public SummerAmuletItem(Properties properties){ super(properties); }
+    public HeatTotemStoneItem(Properties properties){ super(properties); }
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand)

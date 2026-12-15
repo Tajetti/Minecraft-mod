@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "primordial:item/day_amulet"
+    "layer0": "primordial:item/totem_stone_thunder"
   }
 }
