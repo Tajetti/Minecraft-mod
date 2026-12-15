@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " T ",
+    "TTT",
+    " S "
+  ],
+  "key": {
+    "T": {
+      "item": "primordial:totem_stone_shard"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "primordial:sword_invisible"
+  }
+}

@@ -263,6 +263,10 @@ RACK_MODELS = {
 }
 
 
+# carved Giant symbols (menhir circles): breaking one may free a Totem Stone Shard
+GIANT_SYMBOLS = ["carved_stone_sun", "carved_stone_moon", "carved_stone_fire", "carved_stone_thunder"]
+SHARD_CHANCE = 0.25
+
 # which tool breaks each block fastest (and is needed for stone to drop)
 AXE = [n for n in BLOCKS if n.startswith("totem") or n.endswith("_rack") or n in ("skeleton_cross", "fallen_winged_totem", "winged_totem")]
 HOE = [n for n in BLOCKS if n.startswith("thatch")]
@@ -406,11 +410,25 @@ def build_block(name, kind, t):
                  "formula": "minecraft:ore_drops"},
                 {"function": "minecraft:explosion_decay"}]},
         ]}
+    silk = {"condition": "minecraft:match_tool", "predicate": {"enchantments": [
+        {"enchantment": "minecraft:silk_touch", "levels": {"min": 1}}]}}
+    extra_pools = []
+    if name in GIANT_SYMBOLS:
+        # silk touch keeps the symbol; otherwise it breaks into plain carved stone and may free a shard
+        entry = {"type": "minecraft:alternatives", "children": [
+            {"type": "minecraft:item", "name": f"{NS}:{name}", "conditions": [silk]},
+            {"type": "minecraft:item", "name": f"{NS}:carved_stone"},
+        ]}
+        extra_pools.append({"rolls": 1.0, "bonus_rolls": 0.0,
+                            "entries": [{"type": "minecraft:item", "name": f"{NS}:totem_stone_shard"}],
+                            "conditions": [{"condition": "minecraft:inverted", "term": silk},
+                                           {"condition": "minecraft:random_chance", "chance": SHARD_CHANCE},
+                                           {"condition": "minecraft:survives_explosion"}]})
     pool = {"rolls": 1.0, "bonus_rolls": 0.0, "entries": [entry]}
     if kind not in ("slab", "ore"):
         pool["conditions"] = [{"condition": "minecraft:survives_explosion"}]
     write(DATA, f"{NS}/loot_tables/blocks/{name}.json",
-          {"type": "minecraft:block", "pools": [pool], "random_sequence": f"{NS}:blocks/{name}"})
+          {"type": "minecraft:block", "pools": [pool] + extra_pools, "random_sequence": f"{NS}:blocks/{name}"})
 
 
 def merge_lang(file, entries):

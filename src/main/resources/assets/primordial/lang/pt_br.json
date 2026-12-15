@@ -11,7 +11,7 @@
   "item.primordial.totem_stone_thunder": "Pedra-Totem do Trovão",
   "item.primordial.totem_stone_thunder.giant": "Grondu, o Que-Ruge",
   "item.primordial.totem_stone_thunder.power": "Chama uma tempestade com trovões",
-  "item.primordial.sword_invisible": "Espada Invisível",
+  "item.primordial.sword_invisible": "Lâmina Sem-Sombra",
   "creativetab.primordial": "Primordial",
   "block.primordial.cave_stone": "Pedra de Caverna",
   "block.primordial.cave_painting_mammoth": "Pintura Rupestre: Mamute",
@@ -64,5 +64,7 @@
   "block.primordial.deepslate_ochre_ore": "Minério de Ocre de Ardósia",
   "item.primordial.ochre_powder": "Pó de Ocre",
   "item.primordial.ochre_powder.hint": "Clique direito: pintura de guerra, +dano e +velocidade por 3 min",
-  "effect.primordial.war_paint": "Pintura de Guerra"
+  "effect.primordial.war_paint": "Pintura de Guerra",
+  "item.primordial.totem_stone_shard": "Lasca de Pedra-Totem",
+  "item.primordial.totem_stone_shard.hint": "Fragmento do poder dos Gigantes, lascado das pedras entalhadas"
 }

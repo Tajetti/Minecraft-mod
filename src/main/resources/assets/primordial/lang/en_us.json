@@ -11,7 +11,7 @@
   "item.primordial.totem_stone_thunder": "Totem Stone of Thunder",
   "item.primordial.totem_stone_thunder.giant": "Grondu, the Roaring One",
   "item.primordial.totem_stone_thunder.power": "Calls a thunderstorm",
-  "item.primordial.sword_invisible": "Invisible Sword",
+  "item.primordial.sword_invisible": "Shadowless Blade",
   "creativetab.primordial": "Primordial",
   "block.primordial.cave_stone": "Cave Stone",
   "block.primordial.cave_painting_mammoth": "Cave Painting: Mammoth",
@@ -64,5 +64,7 @@
   "block.primordial.deepslate_ochre_ore": "Deepslate Ochre Ore",
   "item.primordial.ochre_powder": "Ochre Powder",
   "item.primordial.ochre_powder.hint": "Right click: war paint, +damage and +speed for 3 min",
-  "effect.primordial.war_paint": "War Paint"
+  "effect.primordial.war_paint": "War Paint",
+  "item.primordial.totem_stone_shard": "Totem Stone Shard",
+  "item.primordial.totem_stone_shard.hint": "A shard of the Giants' power, chipped from carved stones"
 }

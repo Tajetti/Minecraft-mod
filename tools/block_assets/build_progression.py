@@ -28,6 +28,8 @@ ITEMS = {
     "fire_starter": ("generated", "Fire Starter", "Acendedor de Fogo"),
     "boiled_water": ("generated", "Boiled Water", "Água Fervida"),
     "ochre_powder": ("generated", "Ochre Powder", "Pó de Ocre"),
+    "totem_stone_shard": ("generated", "Totem Stone Shard", "Lasca de Pedra-Totem"),
+    "sword_invisible": ("handheld", "Shadowless Blade", "Lâmina Sem-Sombra"),
 }
 
 # extra names: tooltips and the Thirst effect
@@ -37,6 +39,8 @@ EXTRA_NAMES = {
     "item.primordial.ochre_powder.hint": ("Right click: war paint, +damage and +speed for 3 min",
                                           "Clique direito: pintura de guerra, +dano e +velocidade por 3 min"),
     "effect.primordial.war_paint": ("War Paint", "Pintura de Guerra"),
+    "item.primordial.totem_stone_shard.hint": ("A shard of the Giants' power, chipped from carved stones",
+                                               "Fragmento do poder dos Gigantes, lascado das pedras entalhadas"),
 }
 
 # a water bottle (the potion item with Potion: water) boiled on a campfire or in a furnace
@@ -68,6 +72,10 @@ RECIPES = {
     "orange_dye_from_ochre": {"type": "minecraft:crafting_shapeless", "category": "misc", "group": "orange_dye",
                               "ingredients": [{"item": "primordial:ochre_powder"}],
                               "result": {"item": "minecraft:orange_dye"}},
+    # the Shadowless Blade: a sword with a cross guard, made of four Totem Stone Shards on a stick
+    "shadowless_blade": {"type": "minecraft:crafting_shaped", "category": "equipment",
+                         "pattern": [" T ", "TTT", " S "], "key": {"T": {"item": "primordial:totem_stone_shard"}, "S": S},
+                         "result": {"item": "primordial:sword_invisible"}},
     "boiled_water_smelting": {"type": "minecraft:smelting", "category": "misc", "ingredient": WATER_BOTTLE,
                               "result": "primordial:boiled_water", "experience": 0.1, "cookingtime": 200},
 }

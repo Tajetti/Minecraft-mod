@@ -6,6 +6,7 @@ import com.alvaro.primordial.item.custom.BroomItem;
 import com.alvaro.primordial.item.custom.FireStarterItem;
 import com.alvaro.primordial.item.custom.HeatTotemStoneItem;
 import com.alvaro.primordial.item.custom.OchrePowderItem;
+import com.alvaro.primordial.item.custom.TotemShardItem;
 import com.alvaro.primordial.item.custom.MoonTotemStoneItem;
 import com.alvaro.primordial.item.custom.SunTotemStoneItem;
 import com.alvaro.primordial.item.custom.ThunderTotemStoneItem;
@@ -85,6 +86,10 @@ public class ModItems {
     public static final RegistryObject<Item> OCHRE_POWDER =
             ITEMS.register("ochre_powder", () -> new OchrePowderItem(new Item.Properties()));
 
+    public static final RegistryObject<Item> TOTEM_STONE_SHARD =
+            ITEMS.register("totem_stone_shard", () -> new TotemShardItem(new Item.Properties()));
+
+    /** The Shadowless Blade (id kept from the first version of the mod). */
     public static final RegistryObject<Item> SWORD_INVISIBLE =
             ITEMS.register("sword_invisible",
                     () -> new InvisibleSword(
