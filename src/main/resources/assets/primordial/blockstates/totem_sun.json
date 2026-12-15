@@ -17,6 +17,13 @@
       "model": "primordial:block/totem_sun",
       "y": 270,
       "uvlock": true
+    },
+    "facing=up": {
+      "model": "primordial:block/totem_sun_vertical"
+    },
+    "facing=down": {
+      "model": "primordial:block/totem_sun_vertical",
+      "x": 180
     }
   }
 }

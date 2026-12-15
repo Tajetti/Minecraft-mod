@@ -73,6 +73,16 @@ const COLORS = {
   birch_fence: "#e8e2c8", brick_wall: "#96503f", skeleton_wall_skull: "#e0e0d8", andesite: "#8a8a8a",
   stone_slab: "#9e9e9e", white_wool: "#ececec", light_gray_wool: "#9d9d97", granite_stairs: "#95675a",
   granite_slab: "#95675a", blast_furnace: "#555555", mud_brick_slab: "#8f6e55",
+  fern: "#4f7f3a", smooth_stone_slab: "#a0a0a0",
+  // primordial blocks
+  cave_stone: "#8a8a86", cave_stone_mossy: "#6f8250", cave_stone_cracked: "#83837e",
+  cave_painting_mammoth: "#9a5a48", cave_painting_hunter: "#9a5a48", cave_painting_sun: "#a89458",
+  cave_painting_moon: "#b8b4a4", cave_painting_skaal: "#5a5a58",
+  carved_stone: "#9c9c98", carved_stone_mossy: "#83906c", carved_stone_cracked: "#8e8e8a",
+  carved_stone_sun: "#9c9c98", carved_stone_moon: "#9c9c98", carved_stone_fire: "#9c9c98", carved_stone_thunder: "#9c9c98",
+  totem_pole: "#6a4a30", totem_sun: "#b08a3a", totem_moon: "#8a7a68", totem_fire: "#9a4a30",
+  totem_thunder: "#7a6a5a", totem_hunter: "#8a5a40", thatch: "#c9a24a", thatch_stairs: "#c9a24a",
+  thatch_slab: "#c9a24a", fur_rug: "#8a6038", wattle_and_daub: "#a8865a", drying_rack: "#5a4128", spear_rack: "#6a5030",
 };
 Object.assign(COLORS, __TINTS__);
 const GROUND = "__GROUND__";
@@ -87,6 +97,7 @@ const SMALL = {  // [width, height] as a fraction of a block, centered horizonta
   anvil: [0.8, 1], grindstone: [0.6, 0.8],
   tall_grass: [0.8, 1], black_carpet: [1, 0.08], orange_bed: [1, 0.56],
   birch_fence: [0.3, 1], brick_wall: [0.6, 1], skeleton_wall_skull: [0.5, 0.5],
+  fur_rug: [1, 0.08], drying_rack: [0.6, 1], spear_rack: [0.6, 1], fern: [0.7, 0.6],
   brown_carpet: [1, 0.08], red_carpet: [1, 0.08],
   skeleton_skull: [0.5, 0.5], lantern: [0.4, 0.5], torch: [0.15, 0.6],
   campfire: [1, 0.45], brown_bed: [1, 0.56], red_bed: [1, 0.56],
@@ -126,7 +137,7 @@ function draw() {
     minX = Math.min(minX, x); maxX = Math.max(maxX, x); minZ = Math.min(minZ, z); maxZ = Math.max(maxZ, z);
     if (by === 0) occupied.add(x + "," + z);
     if (by > limit) continue;
-    const name = fullName.replace("minecraft:", "");
+    const name = fullName.replace(/^[a-z0-9_]+:/, "");
     const color = COLORS[name] || "#c040c0";
     if (name.endsWith("_stairs") && props.half !== "top") {
       boxes.push([x, by, z, x + 1, by + 0.5, z + 1, color]);

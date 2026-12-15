@@ -53,23 +53,62 @@ BLOCKS = {
     "carved_stone_mossy": ("cube", {"all": "carved_stone_mossy"}, "Mossy Carved Stone", "Pedra Entalhada Musgosa"),
     "carved_stone_cracked": ("cube", {"all": "carved_stone_cracked"}, "Cracked Carved Stone",
                              "Pedra Entalhada Rachada"),
-    "totem_pole": ("column", {"end": STRIPPED_SPRUCE_TOP, "side": "totem_side"}, "Totem Pole", "Poste de Totem"),
-    "totem_sun": ("facing", {"front": "totem_sun", "side": "totem_side", "top": STRIPPED_SPRUCE_TOP},
+    "totem_pole": ("pillar", {"end": STRIPPED_SPRUCE_TOP, "side": "totem_side"}, "Totem Pole", "Poste de Totem"),
+    "totem_sun": ("totem", {"front": "totem_sun", "side": "totem_side", "top": STRIPPED_SPRUCE_TOP},
                   "Totem of Ohr", "Totem de Ohr"),
-    "totem_moon": ("facing", {"front": "totem_moon", "side": "totem_side", "top": STRIPPED_SPRUCE_TOP},
+    "totem_moon": ("totem", {"front": "totem_moon", "side": "totem_side", "top": STRIPPED_SPRUCE_TOP},
                    "Totem of Mahra", "Totem de Mahra"),
-    "totem_fire": ("facing", {"front": "totem_fire", "side": "totem_side", "top": STRIPPED_SPRUCE_TOP},
+    "totem_fire": ("totem", {"front": "totem_fire", "side": "totem_side", "top": STRIPPED_SPRUCE_TOP},
                    "Totem of Brakka", "Totem de Brakka"),
-    "totem_thunder": ("facing", {"front": "totem_thunder", "side": "totem_side", "top": STRIPPED_SPRUCE_TOP},
+    "totem_thunder": ("totem", {"front": "totem_thunder", "side": "totem_side", "top": STRIPPED_SPRUCE_TOP},
                       "Totem of Grondu", "Totem de Grondu"),
-    "totem_hunter": ("facing", {"front": "totem_hunter", "side": "totem_side", "top": STRIPPED_SPRUCE_TOP},
+    "totem_hunter": ("totem", {"front": "totem_hunter", "side": "totem_side", "top": STRIPPED_SPRUCE_TOP},
                      "Totem of Urak", "Totem de Urak"),
     "fur_rug": ("carpet", {"wool": "fur_rug"}, "Fur Rug", "Tapete de Pele"),
     "wattle_and_daub": ("cube", {"all": "wattle_and_daub"}, "Wattle and Daub", "Pau-a-pique"),
+    "drying_rack": ("rack", {"model": "drying_rack"}, "Drying Rack", "Varal de Secagem"),
+    "spear_rack": ("rack", {"model": "spear_rack"}, "Spear Rack", "Suporte de Lanças"),
+}
+
+# 3D models of the racks, built along the x axis with their front facing north (0..16 = one block)
+SPRUCE_LOG = "minecraft:block/spruce_log"
+STRIPPED_SPRUCE = "minecraft:block/stripped_spruce_log"
+FACES = ("north", "south", "east", "west", "up", "down")
+
+
+def box(frm, to, texture):
+    return {"from": frm, "to": to, "faces": {f: {"texture": texture} for f in FACES}}
+
+
+RACK_MODELS = {
+    "drying_rack": {
+        "textures": {"particle": SPRUCE_LOG, "post": SPRUCE_LOG, "bar": STRIPPED_SPRUCE, "hide": "primordial:block/fur_rug"},
+        "elements": [
+            box([0, 0, 6], [2, 16, 10], "#post"),
+            box([14, 0, 6], [16, 16, 10], "#post"),
+            box([0, 13, 7], [16, 15, 9], "#bar"),
+            box([2.5, 4, 7.5], [7.5, 13, 8.5], "#hide"),
+            box([8.5, 6, 7.5], [13.5, 13, 8.5], "#hide"),
+        ],
+    },
+    "spear_rack": {
+        "textures": {"particle": "minecraft:block/spruce_planks", "post": SPRUCE_LOG,
+                     "plank": "minecraft:block/spruce_planks", "shaft": STRIPPED_SPRUCE,
+                     "tip": "minecraft:block/deepslate"},
+        "elements": [
+            box([0, 0, 5], [16, 2, 11], "#plank"),
+            box([0, 2, 7], [2, 12, 9], "#post"),
+            box([14, 2, 7], [16, 12, 9], "#post"),
+            box([0, 10, 7], [16, 12, 9], "#plank"),
+        ] + [e for x in (4, 8, 12) for e in (
+            box([x - 0.5, 2, 7.5], [x + 0.5, 22, 8.5], "#shaft"),
+            box([x - 1, 22, 7], [x + 1, 26, 9], "#tip"),
+        )],
+    },
 }
 
 # which tool breaks each block fastest (and is needed for stone to drop)
-AXE = [n for n in BLOCKS if n.startswith("totem")]
+AXE = [n for n in BLOCKS if n.startswith("totem") or n.endswith("_rack")]
 HOE = [n for n in BLOCKS if n.startswith("thatch")]
 NO_TOOL = ["fur_rug"]
 PICKAXE = [n for n in BLOCKS if n not in AXE + HOE + NO_TOOL]
@@ -132,6 +171,31 @@ def build_block(name, kind, t):
               {"front": tex(t["front"]), "side": tex(t["side"]), "top": tex(t.get("top", t["side"]))})
         rot = {"north": 0, "east": 90, "south": 180, "west": 270}
         states = {"variants": {f"facing={f}": variant(name, 0, y) for f, y in rot.items()}}
+    elif kind == "pillar":
+        tx = {"end": tex(t["end"]), "side": tex(t["side"])}
+        model(name, "minecraft:block/cube_column", tx)
+        model(f"{name}_horizontal", "minecraft:block/cube_column_horizontal", tx)
+        states = {"variants": {
+            "axis=y": variant(name),
+            "axis=z": {"model": f"{NS}:block/{name}_horizontal", "x": 90},
+            "axis=x": {"model": f"{NS}:block/{name}_horizontal", "x": 90, "y": 90},
+        }}
+    elif kind == "totem":
+        model(name, "minecraft:block/orientable",
+              {"front": tex(t["front"]), "side": tex(t["side"]), "top": tex(t["top"])})
+        model(f"{name}_vertical", "minecraft:block/orientable_vertical",
+              {"front": tex(t["front"]), "side": tex(t["side"])})
+        rot = {"north": 0, "east": 90, "south": 180, "west": 270}
+        states = {"variants": {f"facing={f}": variant(name, 0, y) for f, y in rot.items()}}
+        states["variants"]["facing=up"] = {"model": f"{NS}:block/{name}_vertical"}
+        states["variants"]["facing=down"] = {"model": f"{NS}:block/{name}_vertical", "x": 180}
+    elif kind == "rack":
+        spec = RACK_MODELS[t["model"]]
+        write(ASSETS, f"models/block/{name}.json",
+              {"parent": "minecraft:block/block", "ambientocclusion": False, **spec})
+        rot = {"north": 0, "east": 90, "south": 180, "west": 270}
+        states = {"variants": {f"facing={f}": {"model": f"{NS}:block/{name}", **({"y": y} if y else {})}
+                               for f, y in rot.items()}}
     elif kind == "carpet":
         model(name, "minecraft:block/carpet", {"wool": tex(t["wool"])})
         states = {"variants": {"": variant(name)}}

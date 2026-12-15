@@ -17,6 +17,13 @@
       "model": "primordial:block/totem_fire",
       "y": 270,
       "uvlock": true
+    },
+    "facing=up": {
+      "model": "primordial:block/totem_fire_vertical"
+    },
+    "facing=down": {
+      "model": "primordial:block/totem_fire_vertical",
+      "x": 180
     }
   }
 }

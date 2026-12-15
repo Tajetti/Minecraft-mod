@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/orientable_vertical",
+  "textures": {
+    "front": "primordial:block/totem_sun",
+    "side": "primordial:block/totem_side"
+  }
+}

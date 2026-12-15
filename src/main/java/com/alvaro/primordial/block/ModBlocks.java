@@ -7,6 +7,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CarpetBlock;
+import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -72,23 +73,27 @@ public class ModBlocks {
 
     // tribal totems: one carved face per tribe (face on the front), and the plain pole
     public static final RegistryObject<Block> TOTEM_POLE = register("totem_pole",
-            () -> new Block(wood()));
+            () -> new RotatedPillarBlock(wood()));
     public static final RegistryObject<Block> TOTEM_SUN = register("totem_sun",
-            () -> new FacingBlock(wood()));
+            () -> new TotemFaceBlock(wood()));
     public static final RegistryObject<Block> TOTEM_MOON = register("totem_moon",
-            () -> new FacingBlock(wood()));
+            () -> new TotemFaceBlock(wood()));
     public static final RegistryObject<Block> TOTEM_FIRE = register("totem_fire",
-            () -> new FacingBlock(wood()));
+            () -> new TotemFaceBlock(wood()));
     public static final RegistryObject<Block> TOTEM_THUNDER = register("totem_thunder",
-            () -> new FacingBlock(wood()));
+            () -> new TotemFaceBlock(wood()));
     public static final RegistryObject<Block> TOTEM_HUNTER = register("totem_hunter",
-            () -> new FacingBlock(wood()));
+            () -> new TotemFaceBlock(wood()));
 
     // hut materials
     public static final RegistryObject<Block> FUR_RUG = register("fur_rug",
             () -> new CarpetBlock(BlockBehaviour.Properties.copy(Blocks.BROWN_CARPET)));
     public static final RegistryObject<Block> WATTLE_AND_DAUB = register("wattle_and_daub",
             () -> new Block(BlockBehaviour.Properties.copy(Blocks.PACKED_MUD)));
+    public static final RegistryObject<Block> DRYING_RACK = register("drying_rack",
+            () -> new RackBlock(wood()));
+    public static final RegistryObject<Block> SPEAR_RACK = register("spear_rack",
+            () -> new RackBlock(wood()));
 
     private static BlockBehaviour.Properties wood() {
         return BlockBehaviour.Properties.copy(Blocks.SPRUCE_PLANKS);

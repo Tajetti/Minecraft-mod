@@ -1,7 +1,16 @@
 {
   "variants": {
-    "": {
+    "axis=y": {
       "model": "primordial:block/totem_pole"
+    },
+    "axis=z": {
+      "model": "primordial:block/totem_pole_horizontal",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "primordial:block/totem_pole_horizontal",
+      "x": 90,
+      "y": 90
     }
   }
 }

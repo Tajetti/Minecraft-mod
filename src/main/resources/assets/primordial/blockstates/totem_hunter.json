@@ -17,6 +17,13 @@
       "model": "primordial:block/totem_hunter",
       "y": 270,
       "uvlock": true
+    },
+    "facing=up": {
+      "model": "primordial:block/totem_hunter_vertical"
+    },
+    "facing=down": {
+      "model": "primordial:block/totem_hunter_vertical",
+      "x": 180
     }
   }
 }
