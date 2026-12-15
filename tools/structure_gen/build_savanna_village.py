@@ -22,6 +22,7 @@ import math
 import os
 import random
 
+from myth import put_myth_book
 from preview import write_preview
 from structure_builder import StructureBuilder, byte
 from village_common import add_spear_racks, CAMPFIRE, ROT_FOR_DOOR, SLAB, Local, connect_fences, container_loot, stairs
@@ -537,6 +538,7 @@ def build():
 
     os.makedirs(os.path.dirname(OUTPUT), exist_ok=True)
     os.makedirs(os.path.dirname(PREVIEW), exist_ok=True)
+    print("livro do mito no baú em", put_myth_book(s, "savanna_village"))
     size = s.write(OUTPUT)
     write_preview(s, PREVIEW, "Vila da acácia", ground="#a9a457", tints={
         "grass_block": "#a9a457", "grass": "#b9b45e", "tall_grass": "#b9b45e", "acacia_leaves": "#9aa33a",

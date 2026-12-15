@@ -16,6 +16,7 @@ import math
 import os
 import random
 
+from myth import put_myth_book
 from preview import write_preview
 from structure_builder import StructureBuilder
 from village_common import (
@@ -408,6 +409,7 @@ def build():
 
     os.makedirs(os.path.dirname(OUTPUT), exist_ok=True)
     os.makedirs(os.path.dirname(PREVIEW), exist_ok=True)
+    print("livro do mito no baú em", put_myth_book(s, "tribal_village"))
     size = s.write(OUTPUT)
     write_preview(s, PREVIEW, "Vila tribal")
     print(f"wrote {OUTPUT}")
