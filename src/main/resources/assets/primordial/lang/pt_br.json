@@ -18,5 +18,17 @@
   "block.primordial.carved_stone_thunder": "Pedra Entalhada de Grondu",
   "block.primordial.thatch": "Palha",
   "block.primordial.thatch_stairs": "Escada de Palha",
-  "block.primordial.thatch_slab": "Laje de Palha"
+  "block.primordial.thatch_slab": "Laje de Palha",
+  "block.primordial.cave_stone_mossy": "Pedra de Caverna Musgosa",
+  "block.primordial.cave_stone_cracked": "Pedra de Caverna Rachada",
+  "block.primordial.carved_stone_mossy": "Pedra Entalhada Musgosa",
+  "block.primordial.carved_stone_cracked": "Pedra Entalhada Rachada",
+  "block.primordial.totem_pole": "Poste de Totem",
+  "block.primordial.totem_sun": "Totem de Ohr",
+  "block.primordial.totem_moon": "Totem de Mahra",
+  "block.primordial.totem_fire": "Totem de Brakka",
+  "block.primordial.totem_thunder": "Totem de Grondu",
+  "block.primordial.totem_hunter": "Totem de Urak",
+  "block.primordial.fur_rug": "Tapete de Pele",
+  "block.primordial.wattle_and_daub": "Pau-a-pique"
 }

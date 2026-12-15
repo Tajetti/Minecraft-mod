@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "primordial:block/totem_moon"
+    },
+    "facing=east": {
+      "model": "primordial:block/totem_moon",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=south": {
+      "model": "primordial:block/totem_moon",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=west": {
+      "model": "primordial:block/totem_moon",
+      "y": 270,
+      "uvlock": true
+    }
+  }
+}

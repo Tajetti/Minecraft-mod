@@ -11,6 +11,11 @@
     "primordial:carved_stone_sun",
     "primordial:carved_stone_moon",
     "primordial:carved_stone_fire",
-    "primordial:carved_stone_thunder"
+    "primordial:carved_stone_thunder",
+    "primordial:cave_stone_mossy",
+    "primordial:cave_stone_cracked",
+    "primordial:carved_stone_mossy",
+    "primordial:carved_stone_cracked",
+    "primordial:wattle_and_daub"
   ]
 }

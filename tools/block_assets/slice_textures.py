@@ -1,7 +1,8 @@
 """Slices an AI-generated 4x3 texture sheet into 32x32 block textures.
 
-Needs Pillow (pip install pillow). Run from the repo root:
+Needs Pillow (pip install pillow). Run from the repo root, once per sheet:
     python3 tools/block_assets/slice_textures.py tools/block_assets/source/sheet_01.webp
+    python3 tools/block_assets/slice_textures.py tools/block_assets/source/sheet_02.webp
 
 Writes src/main/resources/assets/primordial/textures/block/<name>.png
 """
@@ -14,10 +15,15 @@ SIZE = 32
 OUT = os.path.join(os.path.dirname(__file__), "..", "..", "src", "main", "resources", "assets",
                    "primordial", "textures", "block")
 
-# sheet_01 order, left to right, top to bottom
-NAMES = ["cave_painting_mammoth", "cave_painting_hunter", "cave_painting_sun", "cave_painting_moon",
-         "cave_painting_skaal", "carved_stone", "carved_stone_sun", "carved_stone_moon",
-         "carved_stone_fire", "carved_stone_thunder", "thatch_top", "thatch_side"]
+# texture names of each sheet, left to right, top to bottom
+SHEETS = {
+    "sheet_01": ["cave_painting_mammoth", "cave_painting_hunter", "cave_painting_sun", "cave_painting_moon",
+                 "cave_painting_skaal", "carved_stone", "carved_stone_sun", "carved_stone_moon",
+                 "carved_stone_fire", "carved_stone_thunder", "thatch_top", "thatch_side"],
+    "sheet_02": ["cave_stone_mossy", "cave_stone_cracked", "carved_stone_mossy", "carved_stone_cracked",
+                 "totem_sun", "totem_moon", "totem_fire", "totem_thunder",
+                 "totem_hunter", "totem_side", "fur_rug", "wattle_and_daub"],
+}
 
 
 def to_pixel_art(tile):
@@ -26,6 +32,8 @@ def to_pixel_art(tile):
 
 
 def main(sheet_path):
+    sheet_id = os.path.splitext(os.path.basename(sheet_path))[0]
+    NAMES = SHEETS[sheet_id]
     sheet = Image.open(sheet_path).convert("RGB")
     tw, th = sheet.size[0] // 4, sheet.size[1] // 3
     os.makedirs(OUT, exist_ok=True)
@@ -35,6 +43,10 @@ def main(sheet_path):
         tile = sheet.crop((col * tw, row * th, (col + 1) * tw, (row + 1) * th))
         tiles[name] = tile.resize((SIZE, SIZE), Image.BOX)
         to_pixel_art(tile).save(os.path.join(OUT, f"{name}.png"))
+
+    if sheet_id != "sheet_01":
+        print(f"wrote {len(NAMES)} textures to {os.path.normpath(OUT)}")
+        return
 
     # plain cave stone: each drawing sits in a different spot of the 5 painting tiles, so for every
     # pixel the candidate closest to the overall rock color is rock, not paint

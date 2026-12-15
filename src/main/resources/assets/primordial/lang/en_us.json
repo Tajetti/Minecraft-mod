@@ -18,5 +18,17 @@
   "block.primordial.carved_stone_thunder": "Carved Stone of Grondu",
   "block.primordial.thatch": "Thatch",
   "block.primordial.thatch_stairs": "Thatch Stairs",
-  "block.primordial.thatch_slab": "Thatch Slab"
+  "block.primordial.thatch_slab": "Thatch Slab",
+  "block.primordial.cave_stone_mossy": "Mossy Cave Stone",
+  "block.primordial.cave_stone_cracked": "Cracked Cave Stone",
+  "block.primordial.carved_stone_mossy": "Mossy Carved Stone",
+  "block.primordial.carved_stone_cracked": "Cracked Carved Stone",
+  "block.primordial.totem_pole": "Totem Pole",
+  "block.primordial.totem_sun": "Totem of Ohr",
+  "block.primordial.totem_moon": "Totem of Mahra",
+  "block.primordial.totem_fire": "Totem of Brakka",
+  "block.primordial.totem_thunder": "Totem of Grondu",
+  "block.primordial.totem_hunter": "Totem of Urak",
+  "block.primordial.fur_rug": "Fur Rug",
+  "block.primordial.wattle_and_daub": "Wattle and Daub"
 }

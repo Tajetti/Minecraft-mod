@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "primordial:block/totem_thunder"
+    },
+    "facing=east": {
+      "model": "primordial:block/totem_thunder",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=south": {
+      "model": "primordial:block/totem_thunder",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=west": {
+      "model": "primordial:block/totem_thunder",
+      "y": 270,
+      "uvlock": true
+    }
+  }
+}

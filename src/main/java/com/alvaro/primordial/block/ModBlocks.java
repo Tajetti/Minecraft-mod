@@ -6,6 +6,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CarpetBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -58,6 +59,40 @@ public class ModBlocks {
             () -> new StairBlock(() -> THATCH.get().defaultBlockState(), thatch()));
     public static final RegistryObject<Block> THATCH_SLAB = register("thatch_slab",
             () -> new SlabBlock(thatch()));
+
+    // aged stone for ruins
+    public static final RegistryObject<Block> CAVE_STONE_MOSSY = register("cave_stone_mossy",
+            () -> new Block(stone()));
+    public static final RegistryObject<Block> CAVE_STONE_CRACKED = register("cave_stone_cracked",
+            () -> new Block(stone()));
+    public static final RegistryObject<Block> CARVED_STONE_MOSSY = register("carved_stone_mossy",
+            () -> new Block(stone()));
+    public static final RegistryObject<Block> CARVED_STONE_CRACKED = register("carved_stone_cracked",
+            () -> new Block(stone()));
+
+    // tribal totems: one carved face per tribe (face on the front), and the plain pole
+    public static final RegistryObject<Block> TOTEM_POLE = register("totem_pole",
+            () -> new Block(wood()));
+    public static final RegistryObject<Block> TOTEM_SUN = register("totem_sun",
+            () -> new FacingBlock(wood()));
+    public static final RegistryObject<Block> TOTEM_MOON = register("totem_moon",
+            () -> new FacingBlock(wood()));
+    public static final RegistryObject<Block> TOTEM_FIRE = register("totem_fire",
+            () -> new FacingBlock(wood()));
+    public static final RegistryObject<Block> TOTEM_THUNDER = register("totem_thunder",
+            () -> new FacingBlock(wood()));
+    public static final RegistryObject<Block> TOTEM_HUNTER = register("totem_hunter",
+            () -> new FacingBlock(wood()));
+
+    // hut materials
+    public static final RegistryObject<Block> FUR_RUG = register("fur_rug",
+            () -> new CarpetBlock(BlockBehaviour.Properties.copy(Blocks.BROWN_CARPET)));
+    public static final RegistryObject<Block> WATTLE_AND_DAUB = register("wattle_and_daub",
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.PACKED_MUD)));
+
+    private static BlockBehaviour.Properties wood() {
+        return BlockBehaviour.Properties.copy(Blocks.SPRUCE_PLANKS);
+    }
 
     private static BlockBehaviour.Properties stone() {
         return BlockBehaviour.Properties.copy(Blocks.STONE);

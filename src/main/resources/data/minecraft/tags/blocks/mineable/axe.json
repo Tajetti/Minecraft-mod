@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "primordial:totem_pole",
+    "primordial:totem_sun",
+    "primordial:totem_moon",
+    "primordial:totem_fire",
+    "primordial:totem_thunder",
+    "primordial:totem_hunter"
+  ]
+}

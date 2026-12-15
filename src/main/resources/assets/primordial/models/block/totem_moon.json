@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "primordial:block/totem_moon",
+    "side": "primordial:block/totem_side",
+    "top": "minecraft:block/stripped_spruce_log_top"
+  }
+}

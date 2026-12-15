@@ -12,11 +12,15 @@ ASSETS = os.path.join(ROOT, "assets", "primordial")
 DATA = os.path.join(ROOT, "data")
 NS = "primordial"
 
+STRIPPED_SPRUCE_TOP = "minecraft:block/stripped_spruce_log_top"
+
 # name: (kind, textures, en_us, pt_br)
 #   cube:    all faces the same texture
 #   facing:  decorated front face that turns towards the player; side/top textures around it
 #   column:  top/bottom texture + side texture (like a hay bale)
 #   stairs / slab: made of the "column" block named in textures["block"]
+#   carpet:  thin layer on the floor
+# a texture is a file in textures/block/, or a full id like minecraft:block/... to reuse a vanilla one
 BLOCKS = {
     "cave_stone": ("cube", {"all": "cave_stone"}, "Cave Stone", "Pedra de Caverna"),
     "cave_painting_mammoth": ("facing", {"front": "cave_painting_mammoth", "side": "cave_stone"},
@@ -43,14 +47,36 @@ BLOCKS = {
                       "Thatch Stairs", "Escada de Palha"),
     "thatch_slab": ("slab", {"block": "thatch", "end": "thatch_top", "side": "thatch_side"},
                     "Thatch Slab", "Laje de Palha"),
+    # second sheet
+    "cave_stone_mossy": ("cube", {"all": "cave_stone_mossy"}, "Mossy Cave Stone", "Pedra de Caverna Musgosa"),
+    "cave_stone_cracked": ("cube", {"all": "cave_stone_cracked"}, "Cracked Cave Stone", "Pedra de Caverna Rachada"),
+    "carved_stone_mossy": ("cube", {"all": "carved_stone_mossy"}, "Mossy Carved Stone", "Pedra Entalhada Musgosa"),
+    "carved_stone_cracked": ("cube", {"all": "carved_stone_cracked"}, "Cracked Carved Stone",
+                             "Pedra Entalhada Rachada"),
+    "totem_pole": ("column", {"end": STRIPPED_SPRUCE_TOP, "side": "totem_side"}, "Totem Pole", "Poste de Totem"),
+    "totem_sun": ("facing", {"front": "totem_sun", "side": "totem_side", "top": STRIPPED_SPRUCE_TOP},
+                  "Totem of Ohr", "Totem de Ohr"),
+    "totem_moon": ("facing", {"front": "totem_moon", "side": "totem_side", "top": STRIPPED_SPRUCE_TOP},
+                   "Totem of Mahra", "Totem de Mahra"),
+    "totem_fire": ("facing", {"front": "totem_fire", "side": "totem_side", "top": STRIPPED_SPRUCE_TOP},
+                   "Totem of Brakka", "Totem de Brakka"),
+    "totem_thunder": ("facing", {"front": "totem_thunder", "side": "totem_side", "top": STRIPPED_SPRUCE_TOP},
+                      "Totem of Grondu", "Totem de Grondu"),
+    "totem_hunter": ("facing", {"front": "totem_hunter", "side": "totem_side", "top": STRIPPED_SPRUCE_TOP},
+                     "Totem of Urak", "Totem de Urak"),
+    "fur_rug": ("carpet", {"wool": "fur_rug"}, "Fur Rug", "Tapete de Pele"),
+    "wattle_and_daub": ("cube", {"all": "wattle_and_daub"}, "Wattle and Daub", "Pau-a-pique"),
 }
 
-PICKAXE = [n for n in BLOCKS if not n.startswith("thatch")]
+# which tool breaks each block fastest (and is needed for stone to drop)
+AXE = [n for n in BLOCKS if n.startswith("totem")]
 HOE = [n for n in BLOCKS if n.startswith("thatch")]
+NO_TOOL = ["fur_rug"]
+PICKAXE = [n for n in BLOCKS if n not in AXE + HOE + NO_TOOL]
 
 
 def tex(name):
-    return f"{NS}:block/{name}"
+    return name if ":" in name else f"{NS}:block/{name}"
 
 
 def write(base, rel, data):
@@ -103,9 +129,12 @@ def build_block(name, kind, t):
         states = {"variants": {"": variant(name)}}
     elif kind == "facing":
         model(name, "minecraft:block/orientable",
-              {"front": tex(t["front"]), "side": tex(t["side"]), "top": tex(t["side"])})
+              {"front": tex(t["front"]), "side": tex(t["side"]), "top": tex(t.get("top", t["side"]))})
         rot = {"north": 0, "east": 90, "south": 180, "west": 270}
         states = {"variants": {f"facing={f}": variant(name, 0, y) for f, y in rot.items()}}
+    elif kind == "carpet":
+        model(name, "minecraft:block/carpet", {"wool": tex(t["wool"])})
+        states = {"variants": {"": variant(name)}}
     elif kind == "stairs":
         tx = {"bottom": tex(t["end"]), "top": tex(t["end"]), "side": tex(t["side"])}
         model(name, "minecraft:block/stairs", tx)
@@ -160,6 +189,7 @@ def build():
 
     write(DATA, "minecraft/tags/blocks/mineable/pickaxe.json", tag(PICKAXE))
     write(DATA, "minecraft/tags/blocks/mineable/hoe.json", tag(HOE))
+    write(DATA, "minecraft/tags/blocks/mineable/axe.json", tag(AXE))
     for kind, folder in (("stairs", "stairs"), ("slab", "slabs")):
         names = [n for n, b in BLOCKS.items() if b[0] == kind]
         write(DATA, f"minecraft/tags/blocks/{folder}.json", tag(names))
