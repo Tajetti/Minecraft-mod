@@ -76,36 +76,69 @@ STRIPPED_SPRUCE = "minecraft:block/stripped_spruce_log"
 FACES = ("north", "south", "east", "west", "up", "down")
 
 
-def box(frm, to, texture):
-    return {"from": frm, "to": to, "faces": {f: {"texture": texture} for f in FACES}}
+def _span(a, b):
+    """UV span for a model coordinate range, kept inside the 0..16 texture (parts taller than a
+    block would otherwise read pixels of other textures)."""
+    if a >= 0 and b <= 16:
+        return a, b
+    length = min(b - a, 16)
+    return 0, length
+
+
+def box(frm, to, texture, full=False):
+    """A cuboid with every face using its own slice of the texture; full=True shows the whole
+    texture on the big faces (used for the hide)."""
+    (x1, y1, z1), (x2, y2, z2) = frm, to
+    u_x, u_y, u_z = _span(x1, x2), _span(16 - y2, 16 - y1), _span(z1, z2)
+    faces = {
+        "north": [16 - u_x[1], u_y[0], 16 - u_x[0], u_y[1]],
+        "south": [u_x[0], u_y[0], u_x[1], u_y[1]],
+        "east": [16 - u_z[1], u_y[0], 16 - u_z[0], u_y[1]],
+        "west": [u_z[0], u_y[0], u_z[1], u_y[1]],
+        "up": [u_x[0], u_z[0], u_x[1], u_z[1]],
+        "down": [u_x[0], 16 - u_z[1], u_x[1], 16 - u_z[0]],
+    }
+    if full:
+        faces["north"] = [16, 0, 0, 16]
+        faces["south"] = [0, 0, 16, 16]
+    return {"from": frm, "to": to, "faces": {f: {"texture": texture, "uv": uv} for f, uv in faces.items()}}
+
+
+def spear(x):
+    """Wooden shaft, a leather lashing and a two-step knapped flint point."""
+    return [
+        box([x - 0.5, 2, 7.5], [x + 0.5, 21, 8.5], "#shaft"),
+        box([x - 0.75, 19.5, 7.25], [x + 0.75, 21, 8.75], "#lashing"),
+        box([x - 1, 21, 7], [x + 1, 24, 9], "#tip"),
+        box([x - 0.5, 24, 7.5], [x + 0.5, 26, 8.5], "#tip"),
+    ]
 
 
 RACK_MODELS = {
     "drying_rack": {
-        "textures": {"particle": SPRUCE_LOG, "post": SPRUCE_LOG, "bar": STRIPPED_SPRUCE, "hide": "primordial:block/fur_rug"},
+        "render_type": "minecraft:cutout",
+        "textures": {"particle": SPRUCE_LOG, "post": SPRUCE_LOG, "bar": STRIPPED_SPRUCE,
+                     "hide": "primordial:block/drying_hide"},
         "elements": [
             box([0, 0, 6], [2, 16, 10], "#post"),
             box([14, 0, 6], [16, 16, 10], "#post"),
             box([0, 13, 7], [16, 15, 9], "#bar"),
-            box([2.5, 4, 7.5], [7.5, 13, 8.5], "#hide"),
-            box([8.5, 6, 7.5], [13.5, 13, 8.5], "#hide"),
+            box([2, 1, 7.75], [14, 13, 8.25], "#hide", full=True),
         ],
     },
     "spear_rack": {
         "textures": {"particle": "minecraft:block/spruce_planks", "post": SPRUCE_LOG,
                      "plank": "minecraft:block/spruce_planks", "shaft": STRIPPED_SPRUCE,
-                     "tip": "minecraft:block/deepslate"},
+                     "lashing": "minecraft:block/brown_wool", "tip": "primordial:block/spear_tip"},
         "elements": [
             box([0, 0, 5], [16, 2, 11], "#plank"),
             box([0, 2, 7], [2, 12, 9], "#post"),
             box([14, 2, 7], [16, 12, 9], "#post"),
             box([0, 10, 7], [16, 12, 9], "#plank"),
-        ] + [e for x in (4, 8, 12) for e in (
-            box([x - 0.5, 2, 7.5], [x + 0.5, 22, 8.5], "#shaft"),
-            box([x - 1, 22, 7], [x + 1, 26, 9], "#tip"),
-        )],
+        ] + [e for x in (4, 8, 12) for e in spear(x)],
     },
 }
+
 
 # which tool breaks each block fastest (and is needed for stone to drop)
 AXE = [n for n in BLOCKS if n.startswith("totem") or n.endswith("_rack")]
