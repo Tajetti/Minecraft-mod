@@ -15,9 +15,10 @@ import os
 HERE = os.path.dirname(__file__)
 DATA = os.path.join(HERE, "..", "..", "src", "main", "resources", "data", "primordial")
 
-# one village roughly every SPACING chunks (16 blocks each) in its biomes; 44 chunks ~ 700 blocks
-SPACING = 44
-SEPARATION = 20
+# same frequency as vanilla villages: one attempt every SPACING chunks (16 blocks each), at least
+# SEPARATION chunks apart
+SPACING = 34
+SEPARATION = 8
 # keeps the tribal villages this many chunks away from vanilla villages
 VANILLA_VILLAGE_DISTANCE = 6
 
@@ -32,15 +33,15 @@ VILLAGES = {
     },
     "snow_village": {
         "salt": 74125603,
-        "biomes": ["minecraft:snowy_plains", "minecraft:snowy_taiga", "minecraft:taiga"],
+        "biomes": ["minecraft:snowy_plains", "minecraft:snowy_taiga", "minecraft:grove"],
     },
     "savanna_village": {
         "salt": 74125604,
-        "biomes": ["minecraft:savanna", "minecraft:savanna_plateau", "minecraft:windswept_savanna"],
+        "biomes": ["minecraft:savanna", "minecraft:savanna_plateau"],
     },
     "mesa_village": {
         "salt": 74125605,
-        "biomes": ["minecraft:badlands", "minecraft:wooded_badlands", "minecraft:eroded_badlands"],
+        "biomes": ["minecraft:badlands", "minecraft:wooded_badlands"],
     },
 }
 
@@ -73,19 +74,15 @@ def build():
             }],
         })
         write(f"worldgen/structure/{name}.json", {
-            "type": "minecraft:jigsaw",
+            # primordial:dry_land (DryLandStructure.java): placed like a vanilla village, but never with
+            # its center under water and never with its floor below sea level
+            "type": "primordial:dry_land",
             "biomes": f"#primordial:has_structure/{name}",
             "step": "surface_structures",
             "spawn_overrides": {},
             # fills the ground under the village and cuts the terrain inside it, like vanilla villages
             "terrain_adaptation": "beard_thin",
             "start_pool": f"primordial:{name}/start",
-            "size": 1,
-            # the template's y=0 is the ground layer: it replaces the top block of the terrain
-            "start_height": {"absolute": -1},
-            "project_start_to_heightmap": "WORLD_SURFACE_WG",
-            "max_distance_from_center": 80,
-            "use_expansion_hack": False,
         })
         write(f"worldgen/structure_set/{name}.json", {
             "structures": [{"structure": f"primordial:{name}", "weight": 1}],

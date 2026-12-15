@@ -2,6 +2,7 @@ package com.alvaro.primordial;
 
 import com.alvaro.primordial.item.ModCreativeModeTabs;
 import com.alvaro.primordial.item.ModItems;
+import com.alvaro.primordial.worldgen.ModStructures;
 import com.mojang.logging.LogUtils;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -21,6 +22,7 @@ public class PrimordialMod {
 
         ModItems.register(modEventBus);
         ModCreativeModeTabs.register(modEventBus);
+        ModStructures.register(modEventBus);
 
         MinecraftForge.EVENT_BUS.register(this);
 
